@@ -1,0 +1,412 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp worst-case power from one price history at fixed down frequency and entropy rate"
+  description: "In an up-or-down market, we find the best worst-case chance of rejecting all risk-averse explanations as one price history grows. We fix the down frequency q in (0,1) and the entropy rate H in [0,h(q)] of stationary ergodic sources, where h is binary entropy. For n ≥ 1 the levels satisfy 0 < α_n < 1, with α_n tending to a limit in [0,1) and -(log α_n)/n to a limit in [0,∞]. Except in one critical case for independent moves, a mixture of at most three down frequencies gives the limiting probability, and for deterministic tests all three can be necessary. One deterministic test attains the answer for deterministic tests without knowing either parameter. Validity is at each fixed horizon, and the worst source may change with the horizon. Lean 4 proves all 22 compared theorems with no cited result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/what-one-price-history-can-guarantee"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.ST", "math.PR", "cs.IT", "q-fin.MF"]
+  msc2020: ["62M07", "62F05", "60G10", "37A35", "94A17", "91G70"]
+
+sources:
+  - title: "Sharp worst-case power from one price history at fixed down frequency and entropy rate"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/what-one-price-history-can-guarantee"
+    type: original-proof
+    location: "sources/target.md and sources/proof.md"
+    relationship: other
+    author_endorsement: participated
+    note: "The statement and the written proof that this package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "Testing exchangeability: fork-convexity, supermartingales, and e-processes"
+    authors:
+      - "Aaditya Ramdas"
+      - "Johannes Ruf"
+      - "Martin Larsson"
+      - "Wouter Koolen"
+    id: "https://arxiv.org/abs/2102.00630"
+    type: paper
+    location: "arXiv:2102.00630"
+    relationship: background
+    author_endorsement: n/a
+    note: "Sequential tests of exchangeability against Markov alternatives."
+  - title: "Testing exchangeability in the batch mode with e-values and Markov alternatives"
+    authors:
+      - "Vladimir Vovk"
+    id: "https://arxiv.org/abs/2305.05284"
+    type: paper
+    location: "arXiv:2305.05284"
+    relationship: background
+    author_endorsement: n/a
+    note: "Batch tests of exchangeability with Markov alternatives."
+  - title: "Testing randomness"
+    authors:
+      - "Vladimir Vovk"
+    id: "https://arxiv.org/abs/1906.09256"
+    type: paper
+    location: "arXiv:1906.09256"
+    relationship: background
+    author_endorsement: n/a
+    note: "Tests of randomness and of exchangeability."
+  - title: "Exchangeability and randomness for infinite and finite sequences"
+    authors:
+      - "Vladimir Vovk"
+    id: "https://arxiv.org/abs/2512.22162"
+    type: paper
+    location: "arXiv:2512.22162"
+    relationship: background
+    author_endorsement: n/a
+    note: "Comparison of the exchangeability and iid assumptions."
+  - title: "Universal Codes as a Basis for Nonparametric Testing of Serial Independence for Time Series"
+    authors:
+      - "Boris Ryabko"
+      - "Jaakko Astola"
+    id: "https://arxiv.org/abs/cs/0506094"
+    type: paper
+    location: "arXiv:cs/0506094"
+    relationship: background
+    author_endorsement: n/a
+    note: "Universal coding applied to tests of serial independence."
+  - title: "On asymptotically optimal tests for random number generators"
+    authors:
+      - "Boris Ryabko"
+    id: "https://arxiv.org/abs/1912.06542"
+    type: paper
+    location: "arXiv:1912.06542"
+    relationship: background
+    author_endorsement: n/a
+    note: "Almost sure p-value exponent against the fair coin for a stationary ergodic source."
+  - title: "Using Information Theory Approach to Randomness Testing"
+    authors:
+      - "B. Ya. Ryabko"
+      - "V. A. Monarev"
+    id: "https://arxiv.org/abs/cs/0504006"
+    type: paper
+    location: "arXiv:cs/0504006"
+    relationship: background
+    author_endorsement: n/a
+    note: "The uniform stationary law on blocks through length k coexists with entropy rate equal to the binary entropy of the transition parameter."
+  - title: "Two-faced processes and random number generators"
+    authors:
+      - "Boris Ryabko"
+    id: "https://arxiv.org/abs/1512.06961"
+    type: paper
+    location: "arXiv:1512.06961"
+    relationship: background
+    author_endorsement: n/a
+    note: "A uniform initial k-block gives uniform k-blocks at every position, with binary entropy rate for a transition parameter strictly between zero and one."
+  - title: "The optimal betting wealth growth rate"
+    authors:
+      - "Ashwin Ram"
+      - "Aaditya Ramdas"
+    id: "https://arxiv.org/abs/2604.25280"
+    type: paper
+    location: "arXiv:2604.25280"
+    relationship: background
+    author_endorsement: n/a
+    note: "Optimal growth of wealth against iid hypotheses."
+  - title: "Uniform hypothesis testing for ergodic time series distributions"
+    authors:
+      - "Daniil Ryabko"
+    id: "https://arxiv.org/abs/1107.4165"
+    type: paper
+    location: "arXiv:1107.4165"
+    relationship: background
+    author_endorsement: n/a
+    note: "Uniform consistency of tests between families of stationary ergodic laws."
+  - title: "A complete characterization of testable hypotheses"
+    authors:
+      - "Martin Larsson"
+      - "Johannes Ruf"
+      - "Aaditya Ramdas"
+    id: "https://arxiv.org/abs/2601.05217"
+    type: paper
+    location: "arXiv:2601.05217"
+    relationship: background
+    author_endorsement: n/a
+    note: "Existence of nontrivial tests for general families."
+  - title: "Constrained Information Design"
+    authors:
+      - "Laura Doval"
+      - "Vasiliki Skreta"
+    id: "https://arxiv.org/abs/1811.03588"
+    type: paper
+    location: "arXiv:1811.03588"
+    relationship: background
+    author_endorsement: n/a
+    note: "Bound on the number of posteriors by the number of states and constraints, here three."
+  - title: "On the finite-dimensional marginals of shift-invariant measures"
+    authors:
+      - "Jean-René Chazottes"
+      - "Jean-Marc Gambaudo"
+      - "Michael Hochman"
+      - "Edgardo Ugalde"
+    id: "https://doi.org/10.1017/S0143385711000526"
+    type: paper
+    location: "doi:10.1017/S0143385711000526"
+    relationship: background
+    author_endorsement: n/a
+    note: "Finite marginals of stationary laws, background for the window theorem."
+  - title: "Translation invariant extensions of finite volume measures"
+    authors:
+      - "Sheldon Goldstein"
+      - "Tobias Kuna"
+      - "Joel L. Lebowitz"
+      - "Eugene R. Speer"
+    id: "https://arxiv.org/abs/1508.04448"
+    type: paper
+    location: "arXiv:1508.04448"
+    relationship: background
+    author_endorsement: n/a
+    note: "Stationary extensions of finite marginals and maximal entropy."
+  - title: "Building a Stationary Stochastic Process From a Finite-dimensional Marginal"
+    authors:
+      - "Marcus Pivato"
+    id: "https://arxiv.org/abs/math/0108081"
+    type: paper
+    location: "arXiv:math/0108081"
+    relationship: background
+    author_endorsement: n/a
+    note: "The marginal extension problem."
+  - title: "Mixture representations and Bayesian nonparametric inference for likelihood ratio ordered distributions"
+    authors:
+      - "Michael Jauch"
+      - "Andrés F. Barrientos"
+      - "Víctor Peña"
+      - "David S. Matteson"
+    id: "https://arxiv.org/abs/2110.04852"
+    type: paper
+    location: "arXiv:2110.04852"
+    relationship: background
+    author_endorsement: n/a
+    note: "The truncation mixture of monotone tilts."
+  - title: "Nearly tight universal bounds for the binomial tail probabilities"
+    authors:
+      - "Huangjun Zhu"
+      - "Zihao Li"
+      - "Masahito Hayashi"
+    id: "https://arxiv.org/abs/2211.01688"
+    type: paper
+    location: "arXiv:2211.01688"
+    relationship: background
+    author_endorsement: n/a
+    note: "The binomial tail factor at a fixed frequency."
+  - title: "Mean, Median and Mode in Binomial Distributions"
+    authors:
+      - "R. Kaas"
+      - "J. M. Buhrman"
+    id: "https://doi.org/10.1111/j.1467-9574.1980.tb00681.x"
+    type: paper
+    location: "doi:10.1111/j.1467-9574.1980.tb00681.x"
+    relationship: background
+    author_endorsement: n/a
+    note: "The median of a binomial law with integer mean."
+  - title: "Bounding distributional errors via density ratios"
+    authors:
+      - "Lutz Duembgen"
+      - "Richard Samworth"
+      - "Jon Wellner"
+    id: "https://arxiv.org/abs/1905.03009"
+    type: paper
+    location: "arXiv:1905.03009"
+    relationship: background
+    author_endorsement: n/a
+    note: "Density-ratio bounds for hypergeometric and binomial laws."
+  - title: "The time-adaptive statistical testing for random number generators"
+    authors:
+      - "Boris Ryabko"
+    id: "https://arxiv.org/abs/2001.11838"
+    type: paper
+    location: "arXiv:2001.11838"
+    relationship: background
+    author_endorsement: n/a
+    note: "Time-adaptive tests with the same exponent against the fair coin."
+  - title: "Universal Codes as a Basis for Time Series Testing"
+    authors:
+      - "Boris Ryabko"
+      - "Jaakko Astola"
+    id: "https://arxiv.org/abs/cs/0602084"
+    type: paper
+    location: "arXiv:cs/0602084"
+    relationship: background
+    author_endorsement: n/a
+    note: "Consistent tests from universal codes for each fixed source."
+  - title: "Testing exchangeability by pairwise betting"
+    authors:
+      - "Aytijhya Saha"
+      - "Aaditya Ramdas"
+    id: "https://arxiv.org/abs/2310.14293"
+    type: paper
+    location: "arXiv:2310.14293"
+    relationship: background
+    author_endorsement: n/a
+    note: "Growth rate of the wealth of a test of exchangeability for ergodic processes."
+  - title: "Weak but Not Strong Asymptotic Testability"
+    authors:
+      - "Senhan Yao"
+    id: "https://arxiv.org/abs/2607.26476"
+    type: paper
+    location: "arXiv:2607.26476"
+    relationship: background
+    author_endorsement: n/a
+    note: "Two notions of asymptotic testability for ergodic laws."
+  - title: "The Exhaustive Peres Transform: Extraction and Universal Coding"
+    authors:
+      - "A. Garivier"
+    id: "https://arxiv.org/abs/2610.26396"
+    type: paper
+    location: "arXiv:2610.26396"
+    relationship: background
+    author_endorsement: n/a
+    note: "A bijection that turns exchangeable bits into fair bits, and codes built from it."
+  - title: "Inefficient Dynamic Portfolio Strategies or How to Throw Away a Million Dollars in the Stock Market"
+    authors:
+      - "Philip H. Dybvig"
+    id: "https://doi.org/10.1093/rfs/1.1.67"
+    type: paper
+    location: "doi:10.1093/rfs/1.1.67"
+    relationship: background
+    author_endorsement: n/a
+    note: "The cost of inefficient strategies under known probabilities."
+  - title: "A Note on the Suboptimality of Path-Dependent Pay-Offs in Lévy Markets"
+    authors:
+      - "Steven Vanduffel"
+      - "Andrew Chernih"
+      - "Matheusz Maj"
+      - "Wim Schoutens"
+    id: "https://doi.org/10.1080/13504860802639360"
+    type: paper
+    location: "doi:10.1080/13504860802639360"
+    relationship: background
+    author_endorsement: n/a
+    note: "Payoff design for risk-averse investors with a fixed horizon."
+  - title: "Optimal measure preserving derivatives revisited"
+    authors:
+      - "Brendan K. Beare"
+    id: "https://arxiv.org/abs/2201.09108"
+    type: paper
+    location: "arXiv:2201.09108"
+    relationship: background
+    author_endorsement: n/a
+    note: "Pricing kernel monotonicity and stochastic arbitrage for known distributions."
+  - title: "Cost-efficient Payoffs under Model Ambiguity"
+    authors:
+      - "Carole Bernard"
+      - "Gero Junike"
+      - "Thibaut Lux"
+      - "Steven Vanduffel"
+    id: "https://arxiv.org/abs/2207.02948"
+    type: paper
+    location: "arXiv:2207.02948"
+    relationship: background
+    author_endorsement: n/a
+    note: "Cheapest payoffs under worst-case distributions."
+  - title: "Measuring evidence against exchangeability and group invariance with E-values"
+    authors:
+      - "Nick W. Koning"
+    id: "https://doi.org/10.1214/26-AOS2627"
+    type: paper
+    location: "doi:10.1214/26-AOS2627"
+    relationship: background
+    author_endorsement: n/a
+    note: "E-values under group invariance, including exchangeability."
+
+lean:
+  version: "leanprover/lean4:v4.35.0"
+  mathlib_version: "v4.35.0"
+  target: "OnePriceHistoryVersusEveryRisk"
+  challenge_file: "Challenge.lean"
+  solution_file: "Solution.lean"
+  comparator_config: "comparator.json"
+  verify_file: "OnePriceHistoryVersusEveryRisk/Verify.lean"
+  sanity_file: "OnePriceHistoryVersusEveryRisk/Sanity.lean"
+
+verification:
+  status: "verified"
+  compared_theorems: 22
+  exact_claims: 22
+  total_claims: 22
+  sorry_count: 0
+  native_decide_count: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  human_refereed: false
+  disclosure: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "All 22 compared theorems. No cited result is assumed. Outside Challenge.lean, whose proofs are placeholders, there is no sorry."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "Lean 4 and Mathlib"
+      tool_setup: "The model wrote the statements, definitions and proofs. The Lean 4 kernel checked the proofs through lake build, and Verify.lean reported the axioms."
+      prompting_notes: "The model worked from the written statement and proof in sources/."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "Throughout, 0 < d < 1. A level sequence satisfies 0 < α_n < 1 for n ≥ 1, and it has two limits, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. Level conditions are required for n at least 1. A randomized test is given by its rejection probability on each word, and a randomized p-value by a function of the word and one uniform draw. Finite windows are stated for words of length n + 1. The critical value is written with the standard normal distribution function of Mathlib. sources/lean-proof.md lists the steps of the written proof that Lean replaces by another argument."
+
+review:
+  status: unchecked
+  reviewers: []
+
+alignment:
+  namespace: "OnePriceHistoryVersusEveryRisk"
+  theorems:
+    - name: "worst_case_power"
+      informal: "Fix 0 < d < 1. A level sequence satisfies 0 < α_n < 1 for n ≥ 1, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. For 0 < q < 1, 0 ≤ H ≤ h(q), every level sequence outside the critical case, each type of test and each of the two nulls, the best guaranteed power over 𝒜(q,H) tends to the minimum of ∫ f_s dν over ℱ(q,H), and a mixture of at most three down frequencies has that minimal cost. For every α ∈ (d,1) there are q and H for which every minimizer of the deterministic cost at cutoff d charges {0}, (0,d] and (d,1]. One sequence of deterministic p-values, valid for the risk-averse null and chosen before q, H and the levels, has worst-case power whose difference from the best guaranteed power of deterministic tests of that null tends to zero, in the critical case too."
+    - name: "best_power_limit"
+      informal: "Fix 0 < d < 1. A level sequence satisfies 0 < α_n < 1 for n ≥ 1, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. For 0 < q < 1, 0 ≤ H ≤ h(q), every level sequence, each type of test and each of the two nulls, the best guaranteed power over 𝒜(q,H) minus W_{n,s}(q,H) tends to zero. If H > 0, this also holds over the mixing Markov sources in 𝒜(q,H) of order at most n with positive transitions."
+    - name: "three_frequencies_suffice"
+      informal: "For 0 ≤ α < 1, 0 < z ≤ 1, 0 < q < 1 and 0 ≤ H ≤ h(q), the minimum of ∫ f_s dν over ℱ(q,H) is attained by a mixture with at most one point in each of {0}, (0,z] and (z,1]."
+    - name: "critical_case"
+      informal: "A level sequence satisfies 0 < α_n < 1 for n ≥ 1, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. For 0 < d < q < 1 the sources in 𝒜(q,h(q)) are exactly the laws of independent moves with down probability q. At exponent c = D(q‖d) the best guaranteed power over this class minus the normal probability Φ((n D(q‖d) + log α_n)/(√(n q (1 - q)) log(q (1 - d)/(d (1 - q))))) tends to zero, for each type of test and each of the two nulls. Some level sequence with this exponent and limit 0 gives this power no limit."
+    - name: "simultaneous_attainment"
+      informal: "Fix 0 < d < 1. A level sequence satisfies 0 < α_n < 1 for n ≥ 1, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. For each type of test one sequence of p-values, valid for the risk-averse null at every horizon, has three properties. Its worst rejection probability over 𝒜(q,H) at level α_n minus W_{n,s}(q,H) tends to zero for all 0 < q < 1, 0 ≤ H ≤ h(q) and every level sequence, also over the restricted Markov sources if H > 0. For every source in 𝒜(q,H) with 0 < q < 1, -n⁻¹ log p_n tends almost surely to ℓ_d(q) - H, with one uniform draw used at all horizons. For r ≥ 0 with ℬ_r nonempty and every level sequence, its worst rejection probability over ℬ_r at level α_n tends to G_s(p)."
+    - name: "evidence_rate_converse"
+      informal: "For every source in 𝒜(q,H) with 0 < q < 1 and all p-values v_n valid for the power-utility null at every horizon, almost surely limsup -n⁻¹ log v_n ≤ ℓ_d(q) - H. The uniform draws are independent of the history and may have any joint law."
+    - name: "evidence_rate_eq_zero_iff"
+      informal: "For a source in 𝒜(q,H) with 0 < q < 1, the rate ℓ_d(q) - H is nonnegative, and it is zero exactly when q ≤ d and the moves are independent with down probability q."
+    - name: "positive_level_randomized"
+      informal: "Fix 0 < d < 1. A level sequence satisfies 0 < α_n < 1 for n ≥ 1, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. If 0 < α < 1, every level sequence with limit α has cutoff d. For 0 < q < 1 and 0 ≤ H ≤ h(q) the randomized value is α if q ≤ d, and α + (1 - α) w if q > d, where w is the smallest number in [(q - d)/(1 - d), 1] with (1 - w) h(d) + w h(d + (q - d)/w) ≥ H."
+    - name: "threshold_function"
+      informal: "The function τ(v) = d + (h(d) + d log v)/(-log(1 - v)) on [d,1) is continuous and strictly decreasing, with τ(d) = 1 and limit d at 1. For every α ∈ (d,1) the equation τ(v) = α has exactly one solution in (d,1)."
+    - name: "deterministic_rule"
+      informal: "For 0 < α < 1, 0 < q < 1 and 0 ≤ H ≤ h(q), a rule with four cases that exhaust the domain gives a minimizing mixture for the deterministic cost at cutoff d. The scalar equations in cases 1, 3 and 4 have exactly one solution in the stated ranges."
+    - name: "three_frequencies_necessary"
+      informal: "For d < α < 1 let v_* ∈ (d,1) solve τ(v_*) = α. The open triangle with vertices (0,0), (d,h(d)), (v_*,h(v_*)) is not empty. For each of its points (q,H) the deterministic cost at cutoff d has exactly one minimizer in ℱ(q,H), with positive mass at each of 0, d, v_* and no other mass."
+    - name: "vanishing_level"
+      informal: "For 0 < z ≤ 1, 0 < q < 1, 0 ≤ H ≤ h(q) and α = 0, the minimum of ∫ f_s dν over ℱ(q,H) is 0 if q ≤ z. If q > z it is the smallest w in [(q - z)/(1 - z), 1] with (1 - w) h(z) + w h(z + (q - z)/w) ≥ H."
+    - name: "rate_class_power"
+      informal: "Fix 0 < d < 1. A level sequence satisfies 0 < α_n < 1 for n ≥ 1, α_n → α ∈ [0,1) and -(log α_n)/n → c ∈ [0,∞]. For r ≥ 0 with ℬ_r nonempty and every level sequence, the best guaranteed power over ℬ_r tends to G_s(p), for each type of test and each of the two nulls."
+    - name: "quarter_half_example"
+      informal: "For d = 1/4, q = 1/2 and levels 1/(n + 1), the best guaranteed power tends to 1/3 at entropy rate 0 and to 1/2 at entropy rate h(1/4), for each type of test and each of the two nulls."
+    - name: "finite_windows"
+      informal: "For 0 < q < 1, 0 ≤ H ≤ h(q) and words of length n + 1, the prefix laws of the sources in 𝒜(q,H) are exactly the balanced probability laws with strongly connected graph, first mean q and conditional entropy of the last letter at least H. Their closure drops only the connectivity condition. If H > 0, each such connected law has a realization in 𝒜(q,H) that is Markov of finite order. If moreover the law is strictly positive and exchangeable, a mixing one of order at most n + 1 with positive transitions exists."
+    - name: "frequency_limits"
+      informal: "For 0 < q < 1 and 0 ≤ H ≤ h(q), every weak limit of laws of the down fraction of sources in 𝒜(q,H), observed along strictly increasing horizons, lies in ℱ(q,H). Every member of ℱ(q,H) is such a limit along all horizons, for sources that may change with n. If H > 0 these can be mixing and Markov of order at most n with positive transitions for n ≥ 1."
+    - name: "hidden_rate"
+      informal: "For 0 < q < 1 and 0 ≤ H ≤ h(q), at every horizon some source in 𝒜(q,H) has the prefix law B_{n,q}. If q ≤ d and H < h(q), the rate ℓ_d(q) - H is positive, but at every horizon and every level a ∈ (0,1) the best guaranteed power over 𝒜(q,H) is at most a, for each type of test and each of the two nulls."
+    - name: "likelihood_cost"
+      informal: "The function √(2π u (1 - u)) (1 - u (1 - d)/((1 - u) d)) attains its maximum κ(d) > 0 over 0 < u < d. The largest ratio, over words of length n, of the likelihood suprema over the risk-averse and the power-utility null, divided by √n, tends to κ(d). The logarithm of that largest ratio minus (log n)/2 tends to log κ(d)."
+    - name: "longer_horizon_limits"
+      informal: "Let the null at horizon n be the restriction to the first n moves of the risk-averse null at horizon n + m(n), for any m(n) ≥ 0. It lies between the power-utility null and the risk-averse null. The convergence statements of best_power_limit and rate_class_power, the validity of every p-value valid for the risk-averse null, and the upper bound in evidence_rate_converse hold for it under the same conditions."
+    - name: "exchangeable_prefix_bound"
+      informal: "For m ≥ 1 and an exchangeable probability law on words of length n + m, the probability that the first n moves form the word x is at most √(π/e) √((n + m)/m) B_{n,K(x)/n}(x)."
+    - name: "longer_horizon_likelihood"
+      informal: "For the null restricted from horizon n + m, the ratio of its likelihood supremum to that of the power-utility null is at most 2 at every word with down count at least n d. For m ≥ 1 the largest ratio Λ(n,m) over all words is at most max(2, √(π (n + m)/(e m))). Along n_j ≥ 1 and m_j → ∞ with m_j/n_j → 0, Λ(n_j,m_j)/√(n_j/m_j) tends to √(π/e)."
+    - name: "market_model"
+      informal: "At zero interest, for an up factor a > 1 and a down factor 0 < b < 1, d = (a - 1)/(a - b) lies in (0,1) and is the risk-neutral down probability. The tilts g(k) = (b/a)^(γ k) with γ ≥ 0 give exactly the laws B_{n,u} with 0 < u ≤ d, and these belong to the risk-averse null. Every d ∈ (0,1) comes from such a market."

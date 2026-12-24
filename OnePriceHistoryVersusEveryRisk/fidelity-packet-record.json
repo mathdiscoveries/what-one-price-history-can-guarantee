@@ -1,0 +1,384 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "3ddb9d4eff2806184bec7d5172935440135350b14024af07861517e0f1c80639",
+    "lake-manifest.json": "58671527078c0ef79a2507ca0fa437c0fdf1a898b38ccb4dce493da3327a85f7",
+    "lakefile.toml": "225dfeb3c42609c6b01197108fcbb15cba052639f6d02397ff87431181240535",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "64d43ee2129ca51fe84911922b8b62d42640fa4e2843b8798189bd27aa20530a",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.Feasible",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.IsMinimizer",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.Levels",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.Levels",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.bestPower",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.cutoff",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.deterministic_rule",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.downFraction",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.evidenceRate",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at EReal"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.frequency_limits",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.iidMass",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.kappa",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.kappaFun",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.kappaFun",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.klBin",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.klBin",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+        "details": [
+          "iSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+        "details": [
+          "Real.log",
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+        "details": [
+          "Real.sqrt"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.market_model",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.mixValue",
+        "details": [
+          "InfSet.sInf",
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.quarter_half_example",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.rateClassMean",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.rateValue",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.sources",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.supLikelihood",
+        "details": [
+          "SupSet.sSup"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.surprisal",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.tau",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.tau",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.threshold_function",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.threshold_function",
+        "details": [
+          "Real.log"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.tiltLaw",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.weightSet",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Real"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.worstPower",
+        "details": [
+          "InfSet.sInf"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "OnePriceHistoryVersusEveryRisk.worst_case_power",
+        "details": [
+          "MeasureTheory.integral"
+        ],
+        "kind": "junk_value_api"
+      }
+    ],
+    "nonvacuity": {
+      "OnePriceHistoryVersusEveryRisk.best_power_limit": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1) (det : Bool) (q : ℝ) (H : ℝ) (α : ℝ) (c : ENNReal) (a : ℕ → ℝ) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q) (_ : OnePriceHistoryVersusEveryRisk.Levels a α c), True",
+      "OnePriceHistoryVersusEveryRisk.critical_case": "∃ (d : ℝ) (q : ℝ) (_ : 0 < d) (_ : d < q) (_ : q < 1), True",
+      "OnePriceHistoryVersusEveryRisk.deterministic_rule": "∃ (d : ℝ) (α : ℝ) (q : ℝ) (H : ℝ) (vs : ℝ) (_ : 0 < d) (_ : d < 1) (_ : 0 < α) (_ : α < 1) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q) (_ : OnePriceHistoryVersusEveryRisk.IsTopPoint d α vs), True",
+      "OnePriceHistoryVersusEveryRisk.evidence_rate_converse": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1) (q : ℝ) (H : ℝ) (_ : 0 < q) (_ : q < 1) (μ : MeasureTheory.Measure (ℕ → Bool)) (_ : μ ∈ OnePriceHistoryVersusEveryRisk.sources q H) (v : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ) (_ : ∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue false (OnePriceHistoryVersusEveryRisk.powerNull d n) (v n)) (ρ : MeasureTheory.Measure (ℕ → ℝ)) (_ : MeasureTheory.IsProbabilityMeasure ρ) (_ : ∀ (n : ℕ), MeasureTheory.Measure.map (fun (t : ℕ → ℝ) => t n) ρ = MeasureTheory.volume.restrict (Set.Icc 0 1)), True",
+      "OnePriceHistoryVersusEveryRisk.evidence_rate_eq_zero_iff": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1) (q : ℝ) (H : ℝ) (_ : 0 < q) (_ : q < 1) (μ : MeasureTheory.Measure (ℕ → Bool)) (_ : μ ∈ OnePriceHistoryVersusEveryRisk.sources q H), True",
+      "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound": "∃ (n : ℕ) (m : ℕ) (_ : 1 ≤ m) (P : (Fin (n + m) → Bool) → ℝ) (_ : OnePriceHistoryVersusEveryRisk.IsWordLaw P) (_ : OnePriceHistoryVersusEveryRisk.IsExchangeable P) (x : Fin n → Bool), True",
+      "OnePriceHistoryVersusEveryRisk.finite_windows": "∃ (n : ℕ) (q : ℝ) (H : ℝ) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q), True",
+      "OnePriceHistoryVersusEveryRisk.frequency_limits": "∃ (q : ℝ) (H : ℝ) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q), True",
+      "OnePriceHistoryVersusEveryRisk.hidden_rate": "∃ (d : ℝ) (q : ℝ) (H : ℝ) (_ : 0 < d) (_ : d < 1) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q), True",
+      "OnePriceHistoryVersusEveryRisk.likelihood_cost": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "OnePriceHistoryVersusEveryRisk.longer_horizon_limits": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1) (m : ℕ → ℕ), True",
+      "OnePriceHistoryVersusEveryRisk.market_model": "True",
+      "OnePriceHistoryVersusEveryRisk.positive_level_randomized": "∃ (d : ℝ) (α : ℝ) (_ : 0 < d) (_ : d < 1) (_ : 0 < α) (_ : α < 1), True",
+      "OnePriceHistoryVersusEveryRisk.quarter_half_example": "∃ (det : Bool), True",
+      "OnePriceHistoryVersusEveryRisk.rate_class_power": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1) (det : Bool) (r : ℝ) (α : ℝ) (c : ENNReal) (a : ℕ → ℝ) (_ : 0 ≤ r) (_ : (OnePriceHistoryVersusEveryRisk.rateClass d r).Nonempty) (_ : OnePriceHistoryVersusEveryRisk.Levels a α c), True",
+      "OnePriceHistoryVersusEveryRisk.simultaneous_attainment": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1) (det : Bool), True",
+      "OnePriceHistoryVersusEveryRisk.three_frequencies_necessary": "∃ (d : ℝ) (α : ℝ) (vs : ℝ) (_ : 0 < d) (_ : d < α) (_ : α < 1) (_ : OnePriceHistoryVersusEveryRisk.IsTopPoint d α vs), True",
+      "OnePriceHistoryVersusEveryRisk.three_frequencies_suffice": "∃ (det : Bool) (α : ℝ) (z : ℝ) (q : ℝ) (H : ℝ) (_ : 0 ≤ α) (_ : α < 1) (_ : 0 < z) (_ : z ≤ 1) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q), True",
+      "OnePriceHistoryVersusEveryRisk.threshold_function": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True",
+      "OnePriceHistoryVersusEveryRisk.vanishing_level": "∃ (det : Bool) (z : ℝ) (q : ℝ) (H : ℝ) (_ : 0 < z) (_ : z ≤ 1) (_ : 0 < q) (_ : q < 1) (_ : 0 ≤ H) (_ : H ≤ Real.binEntropy q), True",
+      "OnePriceHistoryVersusEveryRisk.worst_case_power": "∃ (d : ℝ) (_ : 0 < d) (_ : d < 1), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "OnePriceHistoryVersusEveryRisk.best_power_limit": "da83af49b273d91c73b1302f88b094b90e1f26ef775b50c1f1d1e5bed3805b10",
+      "OnePriceHistoryVersusEveryRisk.critical_case": "15c9377e3b730c24277ab886975dd7e87d895f29f4c07984623b7e66b026d710",
+      "OnePriceHistoryVersusEveryRisk.deterministic_rule": "1527f21e778c0a3837c9f04474b4d06c56b5c4edb1e92fdf79c9ec029115df49",
+      "OnePriceHistoryVersusEveryRisk.evidence_rate_converse": "02972cf666d5e335324de65c8ed615f325e0f7609a5a79dbacaf1feba5b34ec6",
+      "OnePriceHistoryVersusEveryRisk.evidence_rate_eq_zero_iff": "72322526cf0eed495b258b3b99f24b7210421c066c0aae5615c72acfe5254201",
+      "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound": "a72ac92db6bf0a6aa231f7c6273f03a4c0937a332d13a2b55fd5aec3d00d8e2f",
+      "OnePriceHistoryVersusEveryRisk.finite_windows": "2f66bd699682073b9eda48e1df4da84d398985ade5c29d964d81ecf2d9b67069",
+      "OnePriceHistoryVersusEveryRisk.frequency_limits": "b7aad5c73140dc6bb7f4064f9e034fb5b02c7d0916d2333259d396b639f35c7b",
+      "OnePriceHistoryVersusEveryRisk.hidden_rate": "e71772d22ec7e3f0b8a5c5dcc17d299817452c5376eba032981743b16416e25d",
+      "OnePriceHistoryVersusEveryRisk.likelihood_cost": "a159e57f96042770e032ca58ade9d5b84568f2640c7e98cda34493e776d6f6fa",
+      "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood": "953c43b826f90e46579d9df8260661e24923565c5dee3cf90bd5565195350138",
+      "OnePriceHistoryVersusEveryRisk.longer_horizon_limits": "4b3f8521d7e79701b1f55c12196e7a5eb86f7177f9d81c873b0b33180bdaae3c",
+      "OnePriceHistoryVersusEveryRisk.market_model": "0b42aa81dccc923bc05b37c8f9d652b9cab3a235bdc681465e081027fce22fd4",
+      "OnePriceHistoryVersusEveryRisk.positive_level_randomized": "e719f27333b913d997b11e0b4c0356b7abc783799784620fdf84524d0d2c7bd0",
+      "OnePriceHistoryVersusEveryRisk.quarter_half_example": "be82a29daea910df7065d0c8300bf09f780a4dc63dbe4332204ba389e982f5c1",
+      "OnePriceHistoryVersusEveryRisk.rate_class_power": "de8f97b0aa18849a51a786f23ecff1a41bb332468778fcc7d6e8605b88e7c192",
+      "OnePriceHistoryVersusEveryRisk.simultaneous_attainment": "3b611fb7fe1867a6a656fdb9216c856ea39cdbb0c58e9f45688c9bc5fa51e7f9",
+      "OnePriceHistoryVersusEveryRisk.three_frequencies_necessary": "1bbbb0bececfacac5834bea18db200c5fa8583cc468e6bb97b248757cf076f7f",
+      "OnePriceHistoryVersusEveryRisk.three_frequencies_suffice": "71f5ec8f8bc3acac52da365613c3122f3b5d9ecba26142024f296ef4870e289d",
+      "OnePriceHistoryVersusEveryRisk.threshold_function": "514e3e9ca0ba828457853f6066c907a7f9d2a4cbb1269fd0e04168d4a88fb1a8",
+      "OnePriceHistoryVersusEveryRisk.vanishing_level": "7c26e4c34263ed742ce50d2bae73cffc88f53b593eea37659e200ab66923eada",
+      "OnePriceHistoryVersusEveryRisk.worst_case_power": "967956a3d8aafff14746a8dffc4c3f9af52a3393007ec7223f87d322526d0aad"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "OnePriceHistoryVersusEveryRisk"
+}

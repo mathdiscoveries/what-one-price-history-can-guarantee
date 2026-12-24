@@ -1,0 +1,34 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "OnePriceHistoryVersusEveryRisk.worst_case_power",
+    "OnePriceHistoryVersusEveryRisk.best_power_limit",
+    "OnePriceHistoryVersusEveryRisk.three_frequencies_suffice",
+    "OnePriceHistoryVersusEveryRisk.critical_case",
+    "OnePriceHistoryVersusEveryRisk.simultaneous_attainment",
+    "OnePriceHistoryVersusEveryRisk.evidence_rate_converse",
+    "OnePriceHistoryVersusEveryRisk.evidence_rate_eq_zero_iff",
+    "OnePriceHistoryVersusEveryRisk.positive_level_randomized",
+    "OnePriceHistoryVersusEveryRisk.threshold_function",
+    "OnePriceHistoryVersusEveryRisk.deterministic_rule",
+    "OnePriceHistoryVersusEveryRisk.three_frequencies_necessary",
+    "OnePriceHistoryVersusEveryRisk.vanishing_level",
+    "OnePriceHistoryVersusEveryRisk.rate_class_power",
+    "OnePriceHistoryVersusEveryRisk.quarter_half_example",
+    "OnePriceHistoryVersusEveryRisk.finite_windows",
+    "OnePriceHistoryVersusEveryRisk.frequency_limits",
+    "OnePriceHistoryVersusEveryRisk.hidden_rate",
+    "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+    "OnePriceHistoryVersusEveryRisk.longer_horizon_limits",
+    "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+    "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+    "OnePriceHistoryVersusEveryRisk.market_model"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false
+}

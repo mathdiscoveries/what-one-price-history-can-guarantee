@@ -1,0 +1,181 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Sharp worst-case power from one price history at fixed down frequency and entropy rate",
+  "description": "In an up-or-down market, we find the best worst-case chance of rejecting all risk-averse explanations as one price history grows. We fix the down frequency q in (0,1) and the entropy rate H in [0,h(q)] of stationary ergodic sources, where h is binary entropy. For n ≥ 1 the levels satisfy 0 < α_n < 1, with α_n tending to a limit in [0,1) and -(log α_n)/n to a limit in [0,∞]. Except in one critical case for independent moves, a mixture of at most three down frequencies gives the limiting probability, and for deterministic tests all three can be necessary. One deterministic test attains the answer for deterministic tests without knowing either parameter. Validity is at each fixed horizon, and the worst source may change with the horizon. Lean 4 proves all 22 compared theorems with no cited result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "hypothesis testing",
+    "stationary ergodic processes",
+    "entropy rate",
+    "p-values",
+    "risk aversion",
+    "binomial market",
+    "math.ST",
+    "math.PR",
+    "cs.IT",
+    "q-fin.MF",
+    "MSC 2020: 62M07",
+    "MSC 2020: 60G10",
+    "MSC 2020: 37A35",
+    "MSC 2020: 94A17"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/what-one-price-history-can-guarantee",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:2102.00630",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2305.05284",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1906.09256",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2512.22162",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:cs/0506094",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1912.06542",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2604.25280",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1107.4165",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2601.05217",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:1811.03588",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1017/S0143385711000526",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:1508.04448",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:math/0108081",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2110.04852",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2211.01688",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://ir.cwi.nl/pub/8056/8056D.pdf",
+      "relation": "references",
+      "scheme": "url"
+    },
+    {
+      "identifier": "arXiv:1905.03009",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2001.11838",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:cs/0602084",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2310.14293",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2607.26476",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2610.26396",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "10.1093/rfs/1.1.67",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/13504860802639360",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "arXiv:2201.09108",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "arXiv:2207.02948",
+      "relation": "references",
+      "scheme": "arxiv"
+    },
+    {
+      "identifier": "https://doi.org/10.1111/j.1467-9574.1980.tb00681.x",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1214/26-AOS2627",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed. Generated and checked by AI systems."
+}

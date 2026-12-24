@@ -1,0 +1,822 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.Critical",
+      "type": "ℝ → ℝ → ℝ → ENNReal → Prop",
+      "value": "fun (d q H : ℝ) (c : ENNReal) =>\n  H = Real.binEntropy q ∧ d < q ∧ c = ENNReal.ofReal (OnePriceHistoryVersusEveryRisk.klBin q d)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.Feasible",
+      "type": "ℝ → ℝ → MeasureTheory.Measure ℝ → Prop",
+      "value": "fun (q H : ℝ) (ν : MeasureTheory.Measure ℝ) =>\n  MeasureTheory.IsProbabilityMeasure ν ∧\n    ν (Set.Icc 0 1)ᶜ = 0 ∧ ∫ (u : ℝ), u ∂ν = q ∧ H ≤ ∫ (u : ℝ), Real.binEntropy u ∂ν",
+      "value_typed": "fun (q H : ℝ) (ν : MeasureTheory.Measure ℝ) =>\n  MeasureTheory.IsProbabilityMeasure ν ∧\n    (ν : Set ℝ → ENNReal) (Set.Icc 0 1)ᶜ = 0 ∧ ∫ (u : ℝ), u ∂ν = q ∧ H ≤ ∫ (u : ℝ), Real.binEntropy u ∂ν"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.HasEdge",
+      "type": "{n : ℕ} → ((Fin (n + 1) → Bool) → ℝ) → (Fin n → Bool) → (Fin n → Bool) → Prop",
+      "value": "fun {n : ℕ} (P : (Fin (n + 1) → Bool) → ℝ) (u v : Fin n → Bool) =>\n  ∃ (x : Fin (n + 1) → Bool), 0 < P x ∧ Fin.init x = u ∧ Fin.tail x = v"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsBalanced",
+      "type": "{n : ℕ} → ((Fin (n + 1) → Bool) → ℝ) → Prop",
+      "value": "fun {n : ℕ} (P : (Fin (n + 1) → Bool) → ℝ) =>\n  ∀ (u : Fin n → Bool),\n    (∑ x : Fin (n + 1) → Bool, if Fin.init x = u then P x else 0) =\n      ∑ x : Fin (n + 1) → Bool, if Fin.tail x = u then P x else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsExchangeable",
+      "type": "{n : ℕ} → ((Fin n → Bool) → ℝ) → Prop",
+      "value": "fun {n : ℕ} (P : (Fin n → Bool) → ℝ) => ∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → Bool), P (x ∘ ⇑σ) = P x",
+      "value_typed": "fun {n : ℕ} (P : (Fin n → Bool) → ℝ) =>\n  ∀ (σ : Equiv.Perm (Fin n)) (x : Fin n → Bool), P (x ∘ (⇑σ : Fin n → Fin n)) = P x"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsMarkovOfOrder",
+      "type": "ℕ → MeasureTheory.Measure (ℕ → Bool) → Prop",
+      "value": "fun (k : ℕ) (μ : MeasureTheory.Measure (ℕ → Bool)) =>\n  ∀ (m : ℕ) (w : ℕ → Bool),\n    OnePriceHistoryVersusEveryRisk.prefixLaw μ (k + m + 1) (OnePriceHistoryVersusEveryRisk.firstMoves (k + m + 1) w) *\n        OnePriceHistoryVersusEveryRisk.prefixLaw μ k\n          (OnePriceHistoryVersusEveryRisk.firstMoves k (OnePriceHistoryVersusEveryRisk.shift^[m] w)) =\n      OnePriceHistoryVersusEveryRisk.prefixLaw μ (k + m) (OnePriceHistoryVersusEveryRisk.firstMoves (k + m) w) *\n        OnePriceHistoryVersusEveryRisk.prefixLaw μ (k + 1)\n          (OnePriceHistoryVersusEveryRisk.firstMoves (k + 1) (OnePriceHistoryVersusEveryRisk.shift^[m] w))"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsMinimizer",
+      "type": "Bool → ℝ → ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ → Prop",
+      "value": "fun (det : Bool) (α z q H : ℝ) (ν : MeasureTheory.Measure ℝ) =>\n  OnePriceHistoryVersusEveryRisk.Feasible q H ν ∧\n    ∫ (u : ℝ), OnePriceHistoryVersusEveryRisk.cost det α z u ∂ν = OnePriceHistoryVersusEveryRisk.mixValue det α z q H"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsMixing",
+      "type": "MeasureTheory.Measure (ℕ → Bool) → Prop",
+      "value": "fun (μ : MeasureTheory.Measure (ℕ → Bool)) =>\n  ∀ (E F : Set (ℕ → Bool)),\n    MeasurableSet E →\n      MeasurableSet F →\n        Filter.Tendsto (fun (j : ℕ) => μ.real (E ∩ OnePriceHistoryVersusEveryRisk.shift^[j] ⁻¹' F)) Filter.atTop\n          (nhds (μ.real E * μ.real F))"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsPValue",
+      "type": "{n : ℕ} → Set ((Fin n → Bool) → ℝ) → ((Fin n → Bool) → ℝ) → Prop",
+      "value": "fun {n : ℕ} (N : Set ((Fin n → Bool) → ℝ)) (p : (Fin n → Bool) → ℝ) =>\n  (∀ (x : Fin n → Bool), 0 ≤ p x ∧ p x ≤ 1) ∧\n    ∀ P ∈ N, ∀ (v : ℝ), 0 ≤ v → v ≤ 1 → (∑ x : Fin n → Bool, P x * if p x ≤ v then 1 else 0) ≤ v"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsStronglyConnected",
+      "type": "{n : ℕ} → ((Fin (n + 1) → Bool) → ℝ) → Prop",
+      "value": "fun {n : ℕ} (P : (Fin (n + 1) → Bool) → ℝ) =>\n  ∀ (u v : Fin n → Bool),\n    (∃ (w : Fin n → Bool),\n        OnePriceHistoryVersusEveryRisk.HasEdge P u w ∨ OnePriceHistoryVersusEveryRisk.HasEdge P w u) →\n      (∃ (w : Fin n → Bool),\n          OnePriceHistoryVersusEveryRisk.HasEdge P v w ∨ OnePriceHistoryVersusEveryRisk.HasEdge P w v) →\n        Relation.ReflTransGen (OnePriceHistoryVersusEveryRisk.HasEdge P) u v"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsTest",
+      "type": "Bool → {n : ℕ} → Set ((Fin n → Bool) → ℝ) → ℝ → ((Fin n → Bool) → ℝ) → Prop",
+      "value": "fun (det : Bool) {n : ℕ} (N : Set ((Fin n → Bool) → ℝ)) (a : ℝ) (φ : (Fin n → Bool) → ℝ) =>\n  (∀ (x : Fin n → Bool), 0 ≤ φ x ∧ φ x ≤ 1) ∧\n    (det = true → ∀ (x : Fin n → Bool), φ x = 0 ∨ φ x = 1) ∧ ∀ P ∈ N, ∑ x : Fin n → Bool, P x * φ x ≤ a"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsTopPoint",
+      "type": "ℝ → ℝ → ℝ → Prop",
+      "value": "fun (d α v : ℝ) => α ≤ d ∧ v = 1 ∨ d < α ∧ d < v ∧ v < 1 ∧ OnePriceHistoryVersusEveryRisk.tau d v = α"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsTypedPValue",
+      "type": "Bool → {n : ℕ} → Set ((Fin n → Bool) → ℝ) → ((Fin n → Bool) → ℝ → ℝ) → Prop",
+      "value": "fun (det : Bool) {n : ℕ} (N : Set ((Fin n → Bool) → ℝ)) (p : (Fin n → Bool) → ℝ → ℝ) =>\n  (∀ (x : Fin n → Bool) (t : ℝ), 0 ≤ p x t ∧ p x t ≤ 1) ∧\n    (∀ (x : Fin n → Bool), Measurable (p x)) ∧\n      (det = true → ∀ (x : Fin n → Bool) (t t' : ℝ), p x t = p x t') ∧\n        ∀ P ∈ N,\n          ∀ (v : ℝ), 0 ≤ v → v ≤ 1 → ∑ x : Fin n → Bool, P x * OnePriceHistoryVersusEveryRisk.rejectProb p v x ≤ v"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.IsWordLaw",
+      "type": "{n : ℕ} → ((Fin n → Bool) → ℝ) → Prop",
+      "value": "fun {n : ℕ} (P : (Fin n → Bool) → ℝ) => (∀ (x : Fin n → Bool), 0 ≤ P x) ∧ ∑ x : Fin n → Bool, P x = 1"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.Levels",
+      "type": "(ℕ → ℝ) → ℝ → ENNReal → Prop",
+      "value": "fun (a : ℕ → ℝ) (α : ℝ) (c : ENNReal) =>\n  (∀ (n : ℕ), 1 ≤ n → 0 < a n ∧ a n < 1) ∧\n    0 ≤ α ∧\n      α < 1 ∧\n        Filter.Tendsto a Filter.atTop (nhds α) ∧\n          Filter.Tendsto (fun (n : ℕ) => ENNReal.ofReal (-Real.log (a n) / ↑n)) Filter.atTop (nhds c)",
+      "value_typed": "fun (a : ℕ → ℝ) (α : ℝ) (c : ENNReal) =>\n  (∀ (n : ℕ), 1 ≤ n → 0 < a n ∧ a n < 1) ∧\n    0 ≤ α ∧\n      α < 1 ∧\n        Filter.Tendsto a Filter.atTop (nhds α) ∧\n          Filter.Tendsto (fun (n : ℕ) => ENNReal.ofReal (-Real.log (a n) / (↑n : ℝ))) Filter.atTop (nhds c)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.bestPower",
+      "type": "Bool → {n : ℕ} → Set ((Fin n → Bool) → ℝ) → Set (MeasureTheory.Measure (ℕ → Bool)) → ℝ → ℝ",
+      "value": "fun (det : Bool) {n : ℕ} (N : Set ((Fin n → Bool) → ℝ)) (𝓑 : Set (MeasureTheory.Measure (ℕ → Bool))) (a : ℝ) =>\n  sSup\n    {b : ℝ |\n      ∃ (φ : (Fin n → Bool) → ℝ),\n        OnePriceHistoryVersusEveryRisk.IsTest det N a φ ∧ b = OnePriceHistoryVersusEveryRisk.worstPower 𝓑 φ}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.cost",
+      "type": "Bool → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (det : Bool) (α z u : ℝ) => if z < u then 1 else if det = true ∧ u = 0 then 0 else α"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "type": "ℝ → ℝ → ℕ → ℝ → ℝ",
+      "value": "fun (d q : ℝ) (n : ℕ) (a : ℝ) =>\n  ↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1))\n    ((↑n * OnePriceHistoryVersusEveryRisk.klBin q d + Real.log a) /\n      (√(↑n * q * (1 - q)) * Real.log (q * (1 - d) / (d * (1 - q)))))",
+      "value_typed": "fun (d q : ℝ) (n : ℕ) (a : ℝ) =>\n  (↑(ProbabilityTheory.cdf (ProbabilityTheory.gaussianReal 0 1)) : ℝ → ℝ)\n    (((↑n : ℝ) * OnePriceHistoryVersusEveryRisk.klBin q d + Real.log a) /\n      (√((↑n : ℝ) * q * (1 - q)) * Real.log (q * (1 - d) / (d * (1 - q)))))"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.cutoff",
+      "type": "ℝ → ENNReal → ℝ",
+      "value": "fun (d : ℝ) (c : ENNReal) =>\n  sSup {u : ℝ | d ≤ u ∧ u ≤ 1 ∧ ENNReal.ofReal (OnePriceHistoryVersusEveryRisk.klBin u d) ≤ c}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.downCount",
+      "type": "{n : ℕ} → (Fin n → Bool) → ℕ",
+      "value": "fun {n : ℕ} (x : Fin n → Bool) => {i : Fin n | x i = true}.card"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.downFraction",
+      "type": "ℕ → (ℕ → Bool) → ℝ",
+      "value": "fun (n : ℕ) (w : ℕ → Bool) =>\n  ↑(OnePriceHistoryVersusEveryRisk.downCount (OnePriceHistoryVersusEveryRisk.firstMoves n w)) / ↑n",
+      "value_typed": "fun (n : ℕ) (w : ℕ → Bool) =>\n  (↑(OnePriceHistoryVersusEveryRisk.downCount (OnePriceHistoryVersusEveryRisk.firstMoves n w)) : ℝ) / (↑n : ℝ)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.entropyTriangle",
+      "type": "ℝ → ℝ → Set (ℝ × ℝ)",
+      "value": "fun (d v : ℝ) => (convexHull ℝ) {(0, Real.binEntropy 0), (d, Real.binEntropy d), (v, Real.binEntropy v)}",
+      "value_typed": "fun (d v : ℝ) =>\n  (convexHull ℝ : Set (ℝ × ℝ) → Set (ℝ × ℝ)) {(0, Real.binEntropy 0), (d, Real.binEntropy d), (v, Real.binEntropy v)}"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → EReal"
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.evidenceRate",
+      "type": "ℕ → ℝ → EReal",
+      "value": "fun (n : ℕ) (t : ℝ) => -(ENNReal.ofReal t).log / ↑n",
+      "value_typed": "fun (n : ℕ) (t : ℝ) => -(ENNReal.ofReal t).log / (↑n : EReal)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OnePriceHistoryVersusEveryRisk.firstMean.eq_1",
+          "statement": "∀ {n : ℕ} (P : (Fin (n + 1) → Bool) → ℝ), OnePriceHistoryVersusEveryRisk.firstMean P = ∑ x : Fin (n + 1) → Bool, if x 0 = true then P x else 0"
+        }
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.firstMean",
+      "type": "{n : ℕ} → ((Fin (n + 1) → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (P : (Fin (n + 1) → Bool) → ℝ) => ∑ x : Fin (n + 1) → Bool, if x 0 = true then P x else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.firstMoves",
+      "type": "(n : ℕ) → (ℕ → Bool) → Fin n → Bool",
+      "value": "fun (n : ℕ) (w : ℕ → Bool) (i : Fin n) => w ↑i",
+      "value_typed": "fun (n : ℕ) (w : ℕ → Bool) (i : Fin n) => w (↑i : ℕ)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.iidMass",
+      "type": "ℝ → {n : ℕ} → (Fin n → Bool) → ℝ",
+      "value": "fun (u : ℝ) {n : ℕ} (x : Fin n → Bool) =>\n  u ^ OnePriceHistoryVersusEveryRisk.downCount x * (1 - u) ^ (n - OnePriceHistoryVersusEveryRisk.downCount x)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.kappa",
+      "type": "ℝ → ℝ",
+      "value": "fun (d : ℝ) => sSup (OnePriceHistoryVersusEveryRisk.kappaFun d '' Set.Ioo 0 d)"
+    },
+    {
+      "equations": [
+        {
+          "name": "OnePriceHistoryVersusEveryRisk.kappaFun.eq_1",
+          "statement": "∀ (d u : ℝ), OnePriceHistoryVersusEveryRisk.kappaFun d u = √(2 * Real.pi * u * (1 - u)) * (1 - u * (1 - d) / ((1 - u) * d))"
+        }
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.kappaFun",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (d u : ℝ) => √(2 * Real.pi * u * (1 - u)) * (1 - u * (1 - d) / ((1 - u) * d))"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.klBin",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (u d : ℝ) => u * Real.log (u / d) + (1 - u) * Real.log ((1 - u) / (1 - d))"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+      "type": "ℝ → {n : ℕ} → Set ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun (d : ℝ) {n : ℕ} (N : Set ((Fin n → Bool) → ℝ)) =>\n  ⨆ (x : Fin n → Bool),\n    OnePriceHistoryVersusEveryRisk.supLikelihood N x /\n      OnePriceHistoryVersusEveryRisk.supLikelihood (OnePriceHistoryVersusEveryRisk.powerNull d n) x"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.limitValue",
+      "type": "Bool → ℝ → ℝ → ℝ → ℝ → ENNReal → (ℕ → ℝ) → ℕ → ℝ",
+      "value": "fun (det : Bool) (d q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ) (n : ℕ) =>\n  if OnePriceHistoryVersusEveryRisk.Critical d q H c then OnePriceHistoryVersusEveryRisk.criticalValue d q n (a n)\n  else OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.longNull",
+      "type": "ℝ → (n : ℕ) → ℕ → Set ((Fin n → Bool) → ℝ)",
+      "value": "fun (d : ℝ) (n m : ℕ) =>\n  {P : (Fin n → Bool) → ℝ |\n    ∃ Q ∈ OnePriceHistoryVersusEveryRisk.monotoneNull d (n + m),\n      ∀ (x : Fin n → Bool), P x = OnePriceHistoryVersusEveryRisk.prefixMarginal m Q x}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.markovSources",
+      "type": "ℝ → ℝ → ℕ → Set (MeasureTheory.Measure (ℕ → Bool))",
+      "value": "fun (q H : ℝ) (n : ℕ) =>\n  {μ : MeasureTheory.Measure (ℕ → Bool) |\n    μ ∈ OnePriceHistoryVersusEveryRisk.sources q H ∧\n      OnePriceHistoryVersusEveryRisk.IsMixing μ ∧\n        OnePriceHistoryVersusEveryRisk.IsMarkovOfOrder n μ ∧\n          ∀ (x : Fin (n + 1) → Bool), 0 < OnePriceHistoryVersusEveryRisk.prefixLaw μ (n + 1) x}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.mixValue",
+      "type": "Bool → ℝ → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (det : Bool) (α z q H : ℝ) =>\n  sInf\n    {r : ℝ |\n      ∃ (ν : MeasureTheory.Measure ℝ),\n        OnePriceHistoryVersusEveryRisk.Feasible q H ν ∧ r = ∫ (u : ℝ), OnePriceHistoryVersusEveryRisk.cost det α z u ∂ν}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.monotoneNull",
+      "type": "ℝ → (n : ℕ) → Set ((Fin n → Bool) → ℝ)",
+      "value": "fun (d : ℝ) (n : ℕ) =>\n  {P : (Fin n → Bool) → ℝ |\n    ∃ (g : ℕ → ℝ),\n      (∀ (k : ℕ), 0 < g k) ∧ Antitone g ∧ ∀ (x : Fin n → Bool), P x = OnePriceHistoryVersusEveryRisk.tiltLaw d g x}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.nextEntropy",
+      "type": "{n : ℕ} → ((Fin (n + 1) → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (P : (Fin (n + 1) → Bool) → ℝ) =>\n  OnePriceHistoryVersusEveryRisk.wordEntropy P -\n    OnePriceHistoryVersusEveryRisk.wordEntropy fun (u : Fin n → Bool) =>\n      ∑ x : Fin (n + 1) → Bool, if Fin.init x = u then P x else 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "OnePriceHistoryVersusEveryRisk.pointMix.eq_1",
+          "statement": "∀ (w₀ w₁ w₂ x₀ x₁ x₂ : ℝ), OnePriceHistoryVersusEveryRisk.pointMix w₀ w₁ w₂ x₀ x₁ x₂ = ENNReal.ofReal w₀ • MeasureTheory.Measure.dirac x₀ + ENNReal.ofReal w₁ • MeasureTheory.Measure.dirac x₁ + ENNReal.ofReal w₂ • MeasureTheory.Measure.dirac x₂"
+        }
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.pointMix",
+      "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → MeasureTheory.Measure ℝ",
+      "value": "fun (w₀ w₁ w₂ x₀ x₁ x₂ : ℝ) =>\n  ENNReal.ofReal w₀ • MeasureTheory.Measure.dirac x₀ + ENNReal.ofReal w₁ • MeasureTheory.Measure.dirac x₁ +\n    ENNReal.ofReal w₂ • MeasureTheory.Measure.dirac x₂"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.powerNull",
+      "type": "ℝ → (n : ℕ) → Set ((Fin n → Bool) → ℝ)",
+      "value": "fun (d : ℝ) (n : ℕ) =>\n  {P : (Fin n → Bool) → ℝ |\n    ∃ (u : ℝ), 0 < u ∧ u ≤ d ∧ ∀ (x : Fin n → Bool), P x = OnePriceHistoryVersusEveryRisk.iidMass u x}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.prefixLaw",
+      "type": "MeasureTheory.Measure (ℕ → Bool) → (n : ℕ) → (Fin n → Bool) → ℝ",
+      "value": "fun (μ : MeasureTheory.Measure (ℕ → Bool)) (n : ℕ) (x : Fin n → Bool) =>\n  μ.real {w : ℕ → Bool | OnePriceHistoryVersusEveryRisk.firstMoves n w = x}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.prefixMarginal",
+      "type": "{n : ℕ} → (m : ℕ) → ((Fin (n + m) → Bool) → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (m : ℕ) (Q : (Fin (n + m) → Bool) → ℝ) (x : Fin n → Bool) =>\n  ∑ y : Fin (n + m) → Bool, if (fun (i : Fin n) => y (Fin.castAdd m i)) = x then Q y else 0"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.rateClass",
+      "type": "ℝ → ℝ → Set (MeasureTheory.Measure (ℕ → Bool))",
+      "value": "fun (d r : ℝ) =>\n  {μ : MeasureTheory.Measure (ℕ → Bool) |\n    ∃ (q : ℝ) (H : ℝ),\n      0 < q ∧\n        q < 1 ∧ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H ∧ r ≤ OnePriceHistoryVersusEveryRisk.surprisal d q - H}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.rateClassMean",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (d r : ℝ) => sInf {q : ℝ | 0 < q ∧ q < 1 ∧ r ≤ OnePriceHistoryVersusEveryRisk.surprisal d q}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.rateValue",
+      "type": "Bool → ℝ → ℝ → ℝ → ℝ",
+      "value": "fun (det : Bool) (α z p : ℝ) =>\n  if det = true ∧ z ≤ α then p else if det = true ∧ p ≤ z then α * p / z else α + (1 - α) * (max (p - z) 0 / (1 - z))"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.rejectProb",
+      "type": "{n : ℕ} → ((Fin n → Bool) → ℝ → ℝ) → ℝ → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (p : (Fin n → Bool) → ℝ → ℝ) (a : ℝ) (x : Fin n → Bool) =>\n  (MeasureTheory.volume.restrict (Set.Icc 0 1)).real {t : ℝ | p x t ≤ a}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.shift",
+      "type": "(ℕ → Bool) → ℕ → Bool",
+      "value": "fun (w : ℕ → Bool) (i : ℕ) => w (i + 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.sources",
+      "type": "ℝ → ℝ → Set (MeasureTheory.Measure (ℕ → Bool))",
+      "value": "fun (q H : ℝ) =>\n  {μ : MeasureTheory.Measure (ℕ → Bool) |\n    MeasureTheory.IsProbabilityMeasure μ ∧\n      Ergodic OnePriceHistoryVersusEveryRisk.shift μ ∧\n        μ.real {w : ℕ → Bool | w 0 = true} = q ∧\n          Filter.Tendsto\n            (fun (n : ℕ) =>\n              OnePriceHistoryVersusEveryRisk.wordEntropy (OnePriceHistoryVersusEveryRisk.prefixLaw μ n) / ↑n)\n            Filter.atTop (nhds H)}",
+      "value_typed": "fun (q H : ℝ) =>\n  {μ : MeasureTheory.Measure (ℕ → Bool) |\n    MeasureTheory.IsProbabilityMeasure μ ∧\n      Ergodic OnePriceHistoryVersusEveryRisk.shift μ ∧\n        μ.real {w : ℕ → Bool | w 0 = true} = q ∧\n          Filter.Tendsto\n            (fun (n : ℕ) =>\n              OnePriceHistoryVersusEveryRisk.wordEntropy (OnePriceHistoryVersusEveryRisk.prefixLaw μ n) / (↑n : ℝ))\n            Filter.atTop (nhds H)}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.supLikelihood",
+      "type": "{n : ℕ} → Set ((Fin n → Bool) → ℝ) → (Fin n → Bool) → ℝ",
+      "value": "fun {n : ℕ} (N : Set ((Fin n → Bool) → ℝ)) (x : Fin n → Bool) => sSup {r : ℝ | ∃ P ∈ N, r = P x}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.surprisal",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (d q : ℝ) => -q * Real.log (min q d) - (1 - q) * Real.log (1 - min q d)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.tau",
+      "type": "ℝ → ℝ → ℝ",
+      "value": "fun (d v : ℝ) => (Real.binEntropy d - d * (Real.log (1 - v) - Real.log v)) / -Real.log (1 - v)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.tiltLaw",
+      "type": "ℝ → (ℕ → ℝ) → {n : ℕ} → (Fin n → Bool) → ℝ",
+      "value": "fun (d : ℝ) (g : ℕ → ℝ) {n : ℕ} (x : Fin n → Bool) =>\n  OnePriceHistoryVersusEveryRisk.iidMass d x * g (OnePriceHistoryVersusEveryRisk.downCount x) /\n    ∑ y : Fin n → Bool, OnePriceHistoryVersusEveryRisk.iidMass d y * g (OnePriceHistoryVersusEveryRisk.downCount y)"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.weightSet",
+      "type": "ℝ → ℝ → ℝ → Set ℝ",
+      "value": "fun (z q H : ℝ) =>\n  {w : ℝ | (q - z) / (1 - z) ≤ w ∧ w ≤ 1 ∧ H ≤ (1 - w) * Real.binEntropy z + w * Real.binEntropy (z + (q - z) / w)}"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.wordEntropy",
+      "type": "{n : ℕ} → ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun {n : ℕ} (P : (Fin n → Bool) → ℝ) => ∑ x : Fin n → Bool, (P x).negMulLog"
+    },
+    {
+      "kind": "def",
+      "name": "OnePriceHistoryVersusEveryRisk.worstPower",
+      "type": "Set (MeasureTheory.Measure (ℕ → Bool)) → {n : ℕ} → ((Fin n → Bool) → ℝ) → ℝ",
+      "value": "fun (𝓑 : Set (MeasureTheory.Measure (ℕ → Bool))) {n : ℕ} (φ : (Fin n → Bool) → ℝ) =>\n  sInf {r : ℝ | ∃ μ ∈ 𝓑, r = ∑ x : Fin n → Bool, OnePriceHistoryVersusEveryRisk.prefixLaw μ n x * φ x}"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.Feasible",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.IsMinimizer",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.Levels",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.Levels",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.bestPower",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.cutoff",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.deterministic_rule",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.downFraction",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.evidenceRate",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at EReal"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.frequency_limits",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.iidMass",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.kappa",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.kappaFun",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.kappaFun",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.klBin",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.klBin",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+      "details": [
+        "iSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "details": [
+        "Real.log",
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.market_model",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.mixValue",
+      "details": [
+        "InfSet.sInf",
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.quarter_half_example",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.rateClassMean",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.rateValue",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.sources",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.supLikelihood",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.surprisal",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.tau",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.tau",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.threshold_function",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.threshold_function",
+      "details": [
+        "Real.log"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.tiltLaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.weightSet",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.worstPower",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.worst_case_power",
+      "details": [
+        "MeasureTheory.integral"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.best_power_limit",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (det : Bool) (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ (0 < H → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.markovSources q H n) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.markovSources q H n) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0))",
+      "statement_sha256": "da83af49b273d91c73b1302f88b094b90e1f26ef775b50c1f1d1e5bed3805b10"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.critical_case",
+      "statement": "∀ (d q : ℝ), 0 < d → d < q → q < 1 → (∀ (μ : MeasureTheory.Measure (ℕ → Bool)), μ ∈ OnePriceHistoryVersusEveryRisk.sources q (Real.binEntropy q) ↔ MeasureTheory.IsProbabilityMeasure μ ∧ ∀ (n : ℕ) (x : Fin n → Bool), OnePriceHistoryVersusEveryRisk.prefixLaw μ n x = OnePriceHistoryVersusEveryRisk.iidMass q x) ∧ (∀ (det : Bool) (α : ℝ) (a : ℕ → ℝ), OnePriceHistoryVersusEveryRisk.Levels a α (ENNReal.ofReal (OnePriceHistoryVersusEveryRisk.klBin q d)) → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q (Real.binEntropy q)) (a n) - OnePriceHistoryVersusEveryRisk.criticalValue d q n (a n)) Filter.atTop (nhds 0) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.sources q (Real.binEntropy q)) (a n) - OnePriceHistoryVersusEveryRisk.criticalValue d q n (a n)) Filter.atTop (nhds 0)) ∧ ∃ (a : ℕ → ℝ), OnePriceHistoryVersusEveryRisk.Levels a 0 (ENNReal.ofReal (OnePriceHistoryVersusEveryRisk.klBin q d)) ∧ ∀ (det : Bool), (¬∃ (l : ℝ), Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q (Real.binEntropy q)) (a n)) Filter.atTop (nhds l)) ∧ ¬∃ (l : ℝ), Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.sources q (Real.binEntropy q)) (a n)) Filter.atTop (nhds l)",
+      "statement_sha256": "15c9377e3b730c24277ab886975dd7e87d895f29f4c07984623b7e66b026d710"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.deterministic_rule",
+      "statement": "∀ (d α q H vs : ℝ), 0 < d → d < 1 → 0 < α → α < 1 → 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.IsTopPoint d α vs → (d < α → H ≤ q * Real.binEntropy vs / vs → (∃! v : ℝ, max q vs ≤ v ∧ v ≤ 1 ∧ q * Real.binEntropy v / v = H) ∧ ∀ (v : ℝ), max q vs ≤ v → v ≤ 1 → q * Real.binEntropy v / v = H → OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H (OnePriceHistoryVersusEveryRisk.pointMix (1 - q / v) (q / v) 0 0 v 0)) ∧ ((q, H) ∈ OnePriceHistoryVersusEveryRisk.entropyTriangle d vs → (d < α → ∃! w : ℝ × ℝ × ℝ, 0 ≤ w.1 ∧ 0 ≤ w.2.1 ∧ 0 ≤ w.2.2 ∧ w.1 + w.2.1 + w.2.2 = 1 ∧ w.2.1 * d + w.2.2 * vs = q ∧ w.2.1 * Real.binEntropy d + w.2.2 * Real.binEntropy vs = H) ∧ (d < α → ∀ (w₀ w₁ w₂ : ℝ), 0 ≤ w₀ → 0 ≤ w₁ → 0 ≤ w₂ → w₀ + w₁ + w₂ = 1 → w₁ * d + w₂ * vs = q → w₁ * Real.binEntropy d + w₂ * Real.binEntropy vs = H → OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H (OnePriceHistoryVersusEveryRisk.pointMix w₀ w₁ w₂ 0 d vs)) ∧ (α ≤ d → q ≤ d → OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H (OnePriceHistoryVersusEveryRisk.pointMix (1 - q / d) (q / d) 0 0 d 0)) ∧ (α ≤ d → d < q → OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H (OnePriceHistoryVersusEveryRisk.pointMix ((1 - q) / (1 - d)) ((q - d) / (1 - d)) 0 d 1 0))) ∧ (¬(d < α ∧ H ≤ q * Real.binEntropy vs / vs) → (q, H) ∉ OnePriceHistoryVersusEveryRisk.entropyTriangle d vs → q ≠ d ∧ (q < d → (∃! u : ℝ, q ≤ u ∧ u < d ∧ q * Real.binEntropy u / u = H) ∧ ∀ (u : ℝ), q ≤ u → u < d → q * Real.binEntropy u / u = H → OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H (OnePriceHistoryVersusEveryRisk.pointMix (1 - q / u) (q / u) 0 0 u 0)) ∧ (d < q → (∃! v : ℝ, q ≤ v ∧ v < vs ∧ Real.binEntropy d + (q - d) * ((Real.binEntropy v - Real.binEntropy d) / (v - d)) = H) ∧ ∀ (v : ℝ), q ≤ v → v < vs → Real.binEntropy d + (q - d) * ((Real.binEntropy v - Real.binEntropy d) / (v - d)) = H → OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H (OnePriceHistoryVersusEveryRisk.pointMix ((v - q) / (v - d)) ((q - d) / (v - d)) 0 d v 0)))",
+      "statement_sha256": "1527f21e778c0a3837c9f04474b4d06c56b5c4edb1e92fdf79c9ec029115df49"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.evidence_rate_converse",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (q H : ℝ), 0 < q → q < 1 → ∀ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, ∀ (v : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue false (OnePriceHistoryVersusEveryRisk.powerNull d n) (v n)) → ∀ (ρ : MeasureTheory.Measure (ℕ → ℝ)), MeasureTheory.IsProbabilityMeasure ρ → (∀ (n : ℕ), MeasureTheory.Measure.map (fun (t : ℕ → ℝ) => t n) ρ = MeasureTheory.volume.restrict (Set.Icc 0 1)) → ∀ᵐ (s : (ℕ → Bool) × (ℕ → ℝ)) ∂μ.prod ρ, Filter.limsup (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.evidenceRate n (v n (OnePriceHistoryVersusEveryRisk.firstMoves n s.1) (s.2 n))) Filter.atTop ≤ ↑(OnePriceHistoryVersusEveryRisk.surprisal d q - H)",
+      "statement_sha256": "02972cf666d5e335324de65c8ed615f325e0f7609a5a79dbacaf1feba5b34ec6",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (q H : ℝ), 0 < q → q < 1 → ∀ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, ∀ (v : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue false (OnePriceHistoryVersusEveryRisk.powerNull d n) (v n)) → ∀ (ρ : MeasureTheory.Measure (ℕ → ℝ)), MeasureTheory.IsProbabilityMeasure ρ → (∀ (n : ℕ), MeasureTheory.Measure.map (fun (t : ℕ → ℝ) => t n) ρ = MeasureTheory.volume.restrict (Set.Icc 0 1)) → ∀ᵐ (s : (ℕ → Bool) × (ℕ → ℝ)) ∂μ.prod ρ, Filter.limsup (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.evidenceRate n (v n (OnePriceHistoryVersusEveryRisk.firstMoves n s.1) (s.2 n))) Filter.atTop ≤ (↑(OnePriceHistoryVersusEveryRisk.surprisal d q - H) : EReal)"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.evidence_rate_eq_zero_iff",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (q H : ℝ), 0 < q → q < 1 → ∀ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, 0 ≤ OnePriceHistoryVersusEveryRisk.surprisal d q - H ∧ (OnePriceHistoryVersusEveryRisk.surprisal d q - H = 0 ↔ q ≤ d ∧ ∀ (n : ℕ) (x : Fin n → Bool), OnePriceHistoryVersusEveryRisk.prefixLaw μ n x = OnePriceHistoryVersusEveryRisk.iidMass q x)",
+      "statement_sha256": "72322526cf0eed495b258b3b99f24b7210421c066c0aae5615c72acfe5254201"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+      "statement": "∀ (n m : ℕ), 1 ≤ m → ∀ (P : (Fin (n + m) → Bool) → ℝ), OnePriceHistoryVersusEveryRisk.IsWordLaw P → OnePriceHistoryVersusEveryRisk.IsExchangeable P → ∀ (x : Fin n → Bool), OnePriceHistoryVersusEveryRisk.prefixMarginal m P x ≤ √(Real.pi / Real.exp 1) * √((↑n + ↑m) / ↑m) * OnePriceHistoryVersusEveryRisk.iidMass (↑(OnePriceHistoryVersusEveryRisk.downCount x) / ↑n) x",
+      "statement_sha256": "a72ac92db6bf0a6aa231f7c6273f03a4c0937a332d13a2b55fd5aec3d00d8e2f",
+      "statement_typed": "∀ (n m : ℕ), 1 ≤ m → ∀ (P : (Fin (n + m) → Bool) → ℝ), OnePriceHistoryVersusEveryRisk.IsWordLaw P → OnePriceHistoryVersusEveryRisk.IsExchangeable P → ∀ (x : Fin n → Bool), OnePriceHistoryVersusEveryRisk.prefixMarginal m P x ≤ √(Real.pi / Real.exp 1) * √(((↑n : ℝ) + (↑m : ℝ)) / (↑m : ℝ)) * OnePriceHistoryVersusEveryRisk.iidMass ((↑(OnePriceHistoryVersusEveryRisk.downCount x) : ℝ) / (↑n : ℝ)) x"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.finite_windows",
+      "statement": "∀ (n : ℕ) (q H : ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → {P : (Fin (n + 1) → Bool) → ℝ | ∃ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, P = OnePriceHistoryVersusEveryRisk.prefixLaw μ (n + 1)} = {P : (Fin (n + 1) → Bool) → ℝ | OnePriceHistoryVersusEveryRisk.IsWordLaw P ∧ OnePriceHistoryVersusEveryRisk.IsBalanced P ∧ OnePriceHistoryVersusEveryRisk.IsStronglyConnected P ∧ OnePriceHistoryVersusEveryRisk.firstMean P = q ∧ H ≤ OnePriceHistoryVersusEveryRisk.nextEntropy P} ∧ closure {P : (Fin (n + 1) → Bool) → ℝ | ∃ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, P = OnePriceHistoryVersusEveryRisk.prefixLaw μ (n + 1)} = {P : (Fin (n + 1) → Bool) → ℝ | OnePriceHistoryVersusEveryRisk.IsWordLaw P ∧ OnePriceHistoryVersusEveryRisk.IsBalanced P ∧ OnePriceHistoryVersusEveryRisk.firstMean P = q ∧ H ≤ OnePriceHistoryVersusEveryRisk.nextEntropy P} ∧ (0 < H → ∀ (P : (Fin (n + 1) → Bool) → ℝ), OnePriceHistoryVersusEveryRisk.IsWordLaw P → OnePriceHistoryVersusEveryRisk.IsBalanced P → OnePriceHistoryVersusEveryRisk.IsStronglyConnected P → OnePriceHistoryVersusEveryRisk.firstMean P = q → H ≤ OnePriceHistoryVersusEveryRisk.nextEntropy P → ∃ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, OnePriceHistoryVersusEveryRisk.prefixLaw μ (n + 1) = P ∧ ∃ (k : ℕ), OnePriceHistoryVersusEveryRisk.IsMarkovOfOrder k μ) ∧ (0 < H → ∀ (P : (Fin (n + 1) → Bool) → ℝ), OnePriceHistoryVersusEveryRisk.IsWordLaw P → (∀ (x : Fin (n + 1) → Bool), 0 < P x) → OnePriceHistoryVersusEveryRisk.IsExchangeable P → OnePriceHistoryVersusEveryRisk.firstMean P = q → H ≤ OnePriceHistoryVersusEveryRisk.nextEntropy P → ∃ μ ∈ OnePriceHistoryVersusEveryRisk.markovSources q H (n + 1), OnePriceHistoryVersusEveryRisk.prefixLaw μ (n + 1) = P)",
+      "statement_sha256": "2f66bd699682073b9eda48e1df4da84d398985ade5c29d964d81ecf2d9b67069"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.frequency_limits",
+      "statement": "∀ (q H : ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → (∀ (A : ℕ → MeasureTheory.Measure (ℕ → Bool)) (k : ℕ → ℕ) (ν : MeasureTheory.Measure ℝ), StrictMono k → (∀ (j : ℕ), A j ∈ OnePriceHistoryVersusEveryRisk.sources q H) → MeasureTheory.IsProbabilityMeasure ν → (∀ (f : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (j : ℕ) => ∫ (w : ℕ → Bool), f (OnePriceHistoryVersusEveryRisk.downFraction (k j) w) ∂A j) Filter.atTop (nhds (∫ (u : ℝ), f u ∂ν))) → OnePriceHistoryVersusEveryRisk.Feasible q H ν) ∧ ∀ (ν : MeasureTheory.Measure ℝ), OnePriceHistoryVersusEveryRisk.Feasible q H ν → ∃ (A : ℕ → MeasureTheory.Measure (ℕ → Bool)), (∀ (n : ℕ), A n ∈ OnePriceHistoryVersusEveryRisk.sources q H) ∧ (0 < H → ∀ (n : ℕ), 1 ≤ n → A n ∈ OnePriceHistoryVersusEveryRisk.markovSources q H n) ∧ ∀ (f : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (n : ℕ) => ∫ (w : ℕ → Bool), f (OnePriceHistoryVersusEveryRisk.downFraction n w) ∂A n) Filter.atTop (nhds (∫ (u : ℝ), f u ∂ν))",
+      "statement_sha256": "b7aad5c73140dc6bb7f4064f9e034fb5b02c7d0916d2333259d396b639f35c7b",
+      "statement_typed": "∀ (q H : ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → (∀ (A : ℕ → MeasureTheory.Measure (ℕ → Bool)) (k : ℕ → ℕ) (ν : MeasureTheory.Measure ℝ), StrictMono k → (∀ (j : ℕ), A j ∈ OnePriceHistoryVersusEveryRisk.sources q H) → MeasureTheory.IsProbabilityMeasure ν → (∀ (f : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (j : ℕ) => ∫ (w : ℕ → Bool), (f : ℝ → ℝ) (OnePriceHistoryVersusEveryRisk.downFraction (k j) w) ∂A j) Filter.atTop (nhds (∫ (u : ℝ), (f : ℝ → ℝ) u ∂ν))) → OnePriceHistoryVersusEveryRisk.Feasible q H ν) ∧ ∀ (ν : MeasureTheory.Measure ℝ), OnePriceHistoryVersusEveryRisk.Feasible q H ν → ∃ (A : ℕ → MeasureTheory.Measure (ℕ → Bool)), (∀ (n : ℕ), A n ∈ OnePriceHistoryVersusEveryRisk.sources q H) ∧ (0 < H → ∀ (n : ℕ), 1 ≤ n → A n ∈ OnePriceHistoryVersusEveryRisk.markovSources q H n) ∧ ∀ (f : BoundedContinuousFunction ℝ ℝ), Filter.Tendsto (fun (n : ℕ) => ∫ (w : ℕ → Bool), (f : ℝ → ℝ) (OnePriceHistoryVersusEveryRisk.downFraction n w) ∂A n) Filter.atTop (nhds (∫ (u : ℝ), (f : ℝ → ℝ) u ∂ν))"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.hidden_rate",
+      "statement": "∀ (d q H : ℝ), 0 < d → d < 1 → 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → (∀ (n : ℕ), ∃ μ ∈ OnePriceHistoryVersusEveryRisk.sources q H, ∀ (x : Fin n → Bool), OnePriceHistoryVersusEveryRisk.prefixLaw μ n x = OnePriceHistoryVersusEveryRisk.iidMass q x) ∧ (q ≤ d → H < Real.binEntropy q → 0 < OnePriceHistoryVersusEveryRisk.surprisal d q - H ∧ ∀ (n : ℕ) (det : Bool) (a : ℝ), 0 < a → a < 1 → OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) a ≤ a ∧ OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) a ≤ a)",
+      "statement_sha256": "e71772d22ec7e3f0b8a5c5dcc17d299817452c5376eba032981743b16416e25d"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → (∃ u ∈ Set.Ioo 0 d, OnePriceHistoryVersusEveryRisk.kappaFun d u = OnePriceHistoryVersusEveryRisk.kappa d ∧ ∀ u' ∈ Set.Ioo 0 d, OnePriceHistoryVersusEveryRisk.kappaFun d u' ≤ OnePriceHistoryVersusEveryRisk.kappaFun d u) ∧ 0 < OnePriceHistoryVersusEveryRisk.kappa d ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.monotoneNull d n) / √↑n) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.kappa d)) ∧ Filter.Tendsto (fun (n : ℕ) => Real.log (OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.monotoneNull d n)) - Real.log ↑n / 2) Filter.atTop (nhds (Real.log (OnePriceHistoryVersusEveryRisk.kappa d)))",
+      "statement_sha256": "a159e57f96042770e032ca58ade9d5b84568f2640c7e98cda34493e776d6f6fa",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → (∃ u ∈ Set.Ioo 0 d, OnePriceHistoryVersusEveryRisk.kappaFun d u = OnePriceHistoryVersusEveryRisk.kappa d ∧ ∀ u' ∈ Set.Ioo 0 d, OnePriceHistoryVersusEveryRisk.kappaFun d u' ≤ OnePriceHistoryVersusEveryRisk.kappaFun d u) ∧ 0 < OnePriceHistoryVersusEveryRisk.kappa d ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.monotoneNull d n) / √(↑n : ℝ)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.kappa d)) ∧ Filter.Tendsto (fun (n : ℕ) => Real.log (OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.monotoneNull d n)) - Real.log (↑n : ℝ) / 2) Filter.atTop (nhds (Real.log (OnePriceHistoryVersusEveryRisk.kappa d)))"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → (∀ (n m : ℕ) (x : Fin n → Bool), ↑n * d ≤ ↑(OnePriceHistoryVersusEveryRisk.downCount x) → OnePriceHistoryVersusEveryRisk.supLikelihood (OnePriceHistoryVersusEveryRisk.longNull d n m) x / OnePriceHistoryVersusEveryRisk.supLikelihood (OnePriceHistoryVersusEveryRisk.powerNull d n) x ≤ 2) ∧ (∀ (n m : ℕ), 1 ≤ m → OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.longNull d n m) ≤ max 2 √(Real.pi * (↑n + ↑m) / (Real.exp 1 * ↑m))) ∧ ∀ (n m : ℕ → ℕ), (∀ (j : ℕ), 1 ≤ n j) → Filter.Tendsto m Filter.atTop Filter.atTop → Filter.Tendsto (fun (j : ℕ) => ↑(m j) / ↑(n j)) Filter.atTop (nhds 0) → Filter.Tendsto (fun (j : ℕ) => OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.longNull d (n j) (m j)) / √(↑(n j) / ↑(m j))) Filter.atTop (nhds √(Real.pi / Real.exp 1))",
+      "statement_sha256": "953c43b826f90e46579d9df8260661e24923565c5dee3cf90bd5565195350138",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → (∀ (n m : ℕ) (x : Fin n → Bool), (↑n : ℝ) * d ≤ (↑(OnePriceHistoryVersusEveryRisk.downCount x) : ℝ) → OnePriceHistoryVersusEveryRisk.supLikelihood (OnePriceHistoryVersusEveryRisk.longNull d n m) x / OnePriceHistoryVersusEveryRisk.supLikelihood (OnePriceHistoryVersusEveryRisk.powerNull d n) x ≤ 2) ∧ (∀ (n m : ℕ), 1 ≤ m → OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.longNull d n m) ≤ max 2 √(Real.pi * ((↑n : ℝ) + (↑m : ℝ)) / (Real.exp 1 * (↑m : ℝ)))) ∧ ∀ (n m : ℕ → ℕ), (∀ (j : ℕ), 1 ≤ n j) → Filter.Tendsto m Filter.atTop Filter.atTop → Filter.Tendsto (fun (j : ℕ) => (↑(m j) : ℝ) / (↑(n j) : ℝ)) Filter.atTop (nhds 0) → Filter.Tendsto (fun (j : ℕ) => OnePriceHistoryVersusEveryRisk.likelihoodPrice d (OnePriceHistoryVersusEveryRisk.longNull d (n j) (m j)) / √((↑(n j) : ℝ) / (↑(m j) : ℝ))) Filter.atTop (nhds √(Real.pi / Real.exp 1))"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.longer_horizon_limits",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (m : ℕ → ℕ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.powerNull d n ⊆ OnePriceHistoryVersusEveryRisk.longNull d n (m n) ∧ OnePriceHistoryVersusEveryRisk.longNull d n (m n) ⊆ OnePriceHistoryVersusEveryRisk.monotoneNull d n) ∧ (∀ (det : Bool) (n : ℕ) (p : (Fin n → Bool) → ℝ → ℝ), OnePriceHistoryVersusEveryRisk.IsTypedPValue det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) p → OnePriceHistoryVersusEveryRisk.IsTypedPValue det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) p) ∧ (∀ (det : Bool) (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (OnePriceHistoryVersusEveryRisk.sources q H) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ (0 < H → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (OnePriceHistoryVersusEveryRisk.markovSources q H n) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0))) ∧ (∀ (det : Bool) (r α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 ≤ r → (OnePriceHistoryVersusEveryRisk.rateClass d r).Nonempty → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (OnePriceHistoryVersusEveryRisk.rateClass d r) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.rateValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) (OnePriceHistoryVersusEveryRisk.rateClassMean d r)))) ∧ ∀ (q H : ℝ) (μ : MeasureTheory.Measure (ℕ → Bool)) (v : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ) (ρ : MeasureTheory.Measure (ℕ → ℝ)), 0 < q → q < 1 → μ ∈ OnePriceHistoryVersusEveryRisk.sources q H → (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue false (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (v n)) → MeasureTheory.IsProbabilityMeasure ρ → (∀ (n : ℕ), MeasureTheory.Measure.map (fun (t : ℕ → ℝ) => t n) ρ = MeasureTheory.volume.restrict (Set.Icc 0 1)) → ∀ᵐ (s : (ℕ → Bool) × (ℕ → ℝ)) ∂μ.prod ρ, Filter.limsup (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.evidenceRate n (v n (OnePriceHistoryVersusEveryRisk.firstMoves n s.1) (s.2 n))) Filter.atTop ≤ ↑(OnePriceHistoryVersusEveryRisk.surprisal d q - H)",
+      "statement_sha256": "4b3f8521d7e79701b1f55c12196e7a5eb86f7177f9d81c873b0b33180bdaae3c",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (m : ℕ → ℕ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.powerNull d n ⊆ OnePriceHistoryVersusEveryRisk.longNull d n (m n) ∧ OnePriceHistoryVersusEveryRisk.longNull d n (m n) ⊆ OnePriceHistoryVersusEveryRisk.monotoneNull d n) ∧ (∀ (det : Bool) (n : ℕ) (p : (Fin n → Bool) → ℝ → ℝ), OnePriceHistoryVersusEveryRisk.IsTypedPValue det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) p → OnePriceHistoryVersusEveryRisk.IsTypedPValue det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) p) ∧ (∀ (det : Bool) (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (OnePriceHistoryVersusEveryRisk.sources q H) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ (0 < H → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (OnePriceHistoryVersusEveryRisk.markovSources q H n) (a n) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0))) ∧ (∀ (det : Bool) (r α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 ≤ r → (OnePriceHistoryVersusEveryRisk.rateClass d r).Nonempty → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (OnePriceHistoryVersusEveryRisk.rateClass d r) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.rateValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) (OnePriceHistoryVersusEveryRisk.rateClassMean d r)))) ∧ ∀ (q H : ℝ) (μ : MeasureTheory.Measure (ℕ → Bool)) (v : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ) (ρ : MeasureTheory.Measure (ℕ → ℝ)), 0 < q → q < 1 → μ ∈ OnePriceHistoryVersusEveryRisk.sources q H → (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue false (OnePriceHistoryVersusEveryRisk.longNull d n (m n)) (v n)) → MeasureTheory.IsProbabilityMeasure ρ → (∀ (n : ℕ), MeasureTheory.Measure.map (fun (t : ℕ → ℝ) => t n) ρ = MeasureTheory.volume.restrict (Set.Icc 0 1)) → ∀ᵐ (s : (ℕ → Bool) × (ℕ → ℝ)) ∂μ.prod ρ, Filter.limsup (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.evidenceRate n (v n (OnePriceHistoryVersusEveryRisk.firstMoves n s.1) (s.2 n))) Filter.atTop ≤ (↑(OnePriceHistoryVersusEveryRisk.surprisal d q - H) : EReal)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OnePriceHistoryVersusEveryRisk.market_model",
+      "statement": "(∀ (a b : ℝ), 1 < a → 0 < b → b < 1 → 0 < (a - 1) / (a - b) ∧ (a - 1) / (a - b) < 1 ∧ (a - 1) / (a - b) * b + (1 - (a - 1) / (a - b)) * a = 1 ∧ ∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.powerNull ((a - 1) / (a - b)) n = {P : (Fin n → Bool) → ℝ | ∃ (γ : ℝ), 0 ≤ γ ∧ ∀ (x : Fin n → Bool), P x = OnePriceHistoryVersusEveryRisk.tiltLaw ((a - 1) / (a - b)) (fun (k : ℕ) => (b / a) ^ (γ * ↑k)) x} ∧ OnePriceHistoryVersusEveryRisk.powerNull ((a - 1) / (a - b)) n ⊆ OnePriceHistoryVersusEveryRisk.monotoneNull ((a - 1) / (a - b)) n) ∧ ∀ (d : ℝ), 0 < d → d < 1 → ∃ (a : ℝ) (b : ℝ), 1 < a ∧ 0 < b ∧ b < 1 ∧ d = (a - 1) / (a - b)",
+      "statement_sha256": "0b42aa81dccc923bc05b37c8f9d652b9cab3a235bdc681465e081027fce22fd4",
+      "statement_typed": "(∀ (a b : ℝ), 1 < a → 0 < b → b < 1 → 0 < (a - 1) / (a - b) ∧ (a - 1) / (a - b) < 1 ∧ (a - 1) / (a - b) * b + (1 - (a - 1) / (a - b)) * a = 1 ∧ ∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.powerNull ((a - 1) / (a - b)) n = {P : (Fin n → Bool) → ℝ | ∃ (γ : ℝ), 0 ≤ γ ∧ ∀ (x : Fin n → Bool), P x = OnePriceHistoryVersusEveryRisk.tiltLaw ((a - 1) / (a - b)) (fun (k : ℕ) => (b / a) ^ (γ * (↑k : ℝ))) x} ∧ OnePriceHistoryVersusEveryRisk.powerNull ((a - 1) / (a - b)) n ⊆ OnePriceHistoryVersusEveryRisk.monotoneNull ((a - 1) / (a - b)) n) ∧ ∀ (d : ℝ), 0 < d → d < 1 → ∃ (a : ℝ) (b : ℝ), 1 < a ∧ 0 < b ∧ b < 1 ∧ d = (a - 1) / (a - b)"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.positive_level_randomized",
+      "statement": "∀ (d α : ℝ), 0 < d → d < 1 → 0 < α → α < 1 → (∀ (a : ℕ → ℝ) (c : ENNReal), OnePriceHistoryVersusEveryRisk.Levels a α c → OnePriceHistoryVersusEveryRisk.cutoff d c = d) ∧ ∀ (q H : ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → (q ≤ d → OnePriceHistoryVersusEveryRisk.mixValue false α d q H = α) ∧ (d < q → ∃ (w : ℝ), IsLeast (OnePriceHistoryVersusEveryRisk.weightSet d q H) w ∧ OnePriceHistoryVersusEveryRisk.mixValue false α d q H = α + (1 - α) * w)",
+      "statement_sha256": "e719f27333b913d997b11e0b4c0356b7abc783799784620fdf84524d0d2c7bd0"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "OnePriceHistoryVersusEveryRisk.quarter_half_example",
+      "statement": "∀ (det : Bool), (Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) 0) (1 / (↑n + 1))) Filter.atTop (nhds (1 / 3)) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) 0) (1 / (↑n + 1))) Filter.atTop (nhds (1 / 3))) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) (Real.binEntropy (1 / 4))) (1 / (↑n + 1))) Filter.atTop (nhds (1 / 2)) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) (Real.binEntropy (1 / 4))) (1 / (↑n + 1))) Filter.atTop (nhds (1 / 2))",
+      "statement_sha256": "be82a29daea910df7065d0c8300bf09f780a4dc63dbe4332204ba389e982f5c1",
+      "statement_typed": "∀ (det : Bool), (Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) 0) (1 / ((↑n : ℝ) + 1))) Filter.atTop (nhds (1 / 3)) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) 0) (1 / ((↑n : ℝ) + 1))) Filter.atTop (nhds (1 / 3))) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) (Real.binEntropy (1 / 4))) (1 / ((↑n : ℝ) + 1))) Filter.atTop (nhds (1 / 2)) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull (1 / 4) n) (OnePriceHistoryVersusEveryRisk.sources (1 / 2) (Real.binEntropy (1 / 4))) (1 / ((↑n : ℝ) + 1))) Filter.atTop (nhds (1 / 2))"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.rate_class_power",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (det : Bool) (r α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 ≤ r → (OnePriceHistoryVersusEveryRisk.rateClass d r).Nonempty → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.rateClass d r) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.rateValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) (OnePriceHistoryVersusEveryRisk.rateClassMean d r))) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.rateClass d r) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.rateValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) (OnePriceHistoryVersusEveryRisk.rateClassMean d r)))",
+      "statement_sha256": "de8f97b0aa18849a51a786f23ecff1a41bb332468778fcc7d6e8605b88e7c192"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.simultaneous_attainment",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (det : Bool), ∃ (p : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (p n)) ∧ (∀ (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.sources q H) (OnePriceHistoryVersusEveryRisk.rejectProb (p n) (a n)) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ (0 < H → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.markovSources q H n) (OnePriceHistoryVersusEveryRisk.rejectProb (p n) (a n)) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0))) ∧ (∀ (q H : ℝ) (μ : MeasureTheory.Measure (ℕ → Bool)), 0 < q → q < 1 → μ ∈ OnePriceHistoryVersusEveryRisk.sources q H → ∀ᵐ (s : (ℕ → Bool) × ℝ) ∂μ.prod (MeasureTheory.volume.restrict (Set.Icc 0 1)), Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.evidenceRate n (p n (OnePriceHistoryVersusEveryRisk.firstMoves n s.1) s.2)) Filter.atTop (nhds ↑(OnePriceHistoryVersusEveryRisk.surprisal d q - H))) ∧ ∀ (r α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 ≤ r → (OnePriceHistoryVersusEveryRisk.rateClass d r).Nonempty → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.rateClass d r) (OnePriceHistoryVersusEveryRisk.rejectProb (p n) (a n))) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.rateValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) (OnePriceHistoryVersusEveryRisk.rateClassMean d r)))",
+      "statement_sha256": "3b611fb7fe1867a6a656fdb9216c856ea39cdbb0c58e9f45688c9bc5fa51e7f9",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → ∀ (det : Bool), ∃ (p : (n : ℕ) → (Fin n → Bool) → ℝ → ℝ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsTypedPValue det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (p n)) ∧ (∀ (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.sources q H) (OnePriceHistoryVersusEveryRisk.rejectProb (p n) (a n)) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0) ∧ (0 < H → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.markovSources q H n) (OnePriceHistoryVersusEveryRisk.rejectProb (p n) (a n)) - OnePriceHistoryVersusEveryRisk.limitValue det d q H α c a n) Filter.atTop (nhds 0))) ∧ (∀ (q H : ℝ) (μ : MeasureTheory.Measure (ℕ → Bool)), 0 < q → q < 1 → μ ∈ OnePriceHistoryVersusEveryRisk.sources q H → ∀ᵐ (s : (ℕ → Bool) × ℝ) ∂μ.prod (MeasureTheory.volume.restrict (Set.Icc 0 1)), Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.evidenceRate n (p n (OnePriceHistoryVersusEveryRisk.firstMoves n s.1) s.2)) Filter.atTop (nhds (↑(OnePriceHistoryVersusEveryRisk.surprisal d q - H) : EReal))) ∧ ∀ (r α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 ≤ r → (OnePriceHistoryVersusEveryRisk.rateClass d r).Nonempty → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.rateClass d r) (OnePriceHistoryVersusEveryRisk.rejectProb (p n) (a n))) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.rateValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) (OnePriceHistoryVersusEveryRisk.rateClassMean d r)))"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.three_frequencies_necessary",
+      "statement": "∀ (d α vs : ℝ), 0 < d → d < α → α < 1 → OnePriceHistoryVersusEveryRisk.IsTopPoint d α vs → (interior (OnePriceHistoryVersusEveryRisk.entropyTriangle d vs)).Nonempty ∧ ∀ (q H : ℝ), (q, H) ∈ interior (OnePriceHistoryVersusEveryRisk.entropyTriangle d vs) → 0 < q ∧ q < 1 ∧ 0 ≤ H ∧ H ≤ Real.binEntropy q ∧ ∃ (w₀ : ℝ) (w₁ : ℝ) (w₂ : ℝ), 0 < w₀ ∧ 0 < w₁ ∧ 0 < w₂ ∧ w₀ + w₁ + w₂ = 1 ∧ ∀ (ν : MeasureTheory.Measure ℝ), OnePriceHistoryVersusEveryRisk.IsMinimizer true α d q H ν ↔ ν = OnePriceHistoryVersusEveryRisk.pointMix w₀ w₁ w₂ 0 d vs",
+      "statement_sha256": "1bbbb0bececfacac5834bea18db200c5fa8583cc468e6bb97b248757cf076f7f"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.three_frequencies_suffice",
+      "statement": "∀ (det : Bool) (α z q H : ℝ), 0 ≤ α → α < 1 → 0 < z → z ≤ 1 → 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → ∃ (w₀ : ℝ) (w₁ : ℝ) (w₂ : ℝ) (u₁ : ℝ) (u₂ : ℝ), 0 ≤ w₀ ∧ 0 ≤ w₁ ∧ 0 ≤ w₂ ∧ w₀ + w₁ + w₂ = 1 ∧ 0 < u₁ ∧ u₁ ≤ z ∧ 0 ≤ u₂ ∧ u₂ ≤ 1 ∧ (w₂ = 0 ∨ z < u₂) ∧ OnePriceHistoryVersusEveryRisk.IsMinimizer det α z q H (OnePriceHistoryVersusEveryRisk.pointMix w₀ w₁ w₂ 0 u₁ u₂)",
+      "statement_sha256": "71f5ec8f8bc3acac52da365613c3122f3b5d9ecba26142024f296ef4870e289d"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.threshold_function",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → (∀ (v : ℝ), d ≤ v → v < 1 → OnePriceHistoryVersusEveryRisk.tau d v = d + (Real.binEntropy d + d * Real.log v) / -Real.log (1 - v)) ∧ ContinuousOn (OnePriceHistoryVersusEveryRisk.tau d) (Set.Ico d 1) ∧ StrictAntiOn (OnePriceHistoryVersusEveryRisk.tau d) (Set.Ico d 1) ∧ OnePriceHistoryVersusEveryRisk.tau d d = 1 ∧ Filter.Tendsto (OnePriceHistoryVersusEveryRisk.tau d) (nhdsWithin 1 (Set.Iio 1)) (nhds d) ∧ ∀ (α : ℝ), d < α → α < 1 → ∃! v : ℝ, d < v ∧ v < 1 ∧ OnePriceHistoryVersusEveryRisk.tau d v = α",
+      "statement_sha256": "514e3e9ca0ba828457853f6066c907a7f9d2a4cbb1269fd0e04168d4a88fb1a8"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.vanishing_level",
+      "statement": "∀ (det : Bool) (z q H : ℝ), 0 < z → z ≤ 1 → 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → (q ≤ z → OnePriceHistoryVersusEveryRisk.mixValue det 0 z q H = 0) ∧ (z < q → IsLeast (OnePriceHistoryVersusEveryRisk.weightSet z q H) (OnePriceHistoryVersusEveryRisk.mixValue det 0 z q H))",
+      "statement_sha256": "7c26e4c34263ed742ce50d2bae73cffc88f53b593eea37659e200ab66923eada"
+    },
+    {
+      "name": "OnePriceHistoryVersusEveryRisk.worst_case_power",
+      "statement": "∀ (d : ℝ), 0 < d → d < 1 → (∀ (det : Bool) (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → ¬OnePriceHistoryVersusEveryRisk.Critical d q H c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H)) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H)) ∧ ∃ (w₀ : ℝ) (w₁ : ℝ) (w₂ : ℝ) (u₁ : ℝ) (u₂ : ℝ), 0 ≤ w₀ ∧ 0 ≤ w₁ ∧ 0 ≤ w₂ ∧ w₀ + w₁ + w₂ = 1 ∧ 0 < u₁ ∧ u₁ ≤ OnePriceHistoryVersusEveryRisk.cutoff d c ∧ 0 ≤ u₂ ∧ u₂ ≤ 1 ∧ (w₂ = 0 ∨ OnePriceHistoryVersusEveryRisk.cutoff d c < u₂) ∧ w₁ * u₁ + w₂ * u₂ = q ∧ H ≤ w₁ * Real.binEntropy u₁ + w₂ * Real.binEntropy u₂ ∧ OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H = w₀ * OnePriceHistoryVersusEveryRisk.cost det α (OnePriceHistoryVersusEveryRisk.cutoff d c) 0 + w₁ * OnePriceHistoryVersusEveryRisk.cost det α (OnePriceHistoryVersusEveryRisk.cutoff d c) u₁ + w₂ * OnePriceHistoryVersusEveryRisk.cost det α (OnePriceHistoryVersusEveryRisk.cutoff d c) u₂) ∧ (∀ (α : ℝ), d < α → α < 1 → ∃ (q : ℝ) (H : ℝ), 0 < q ∧ q < 1 ∧ 0 ≤ H ∧ H ≤ Real.binEntropy q ∧ ∀ (ν : MeasureTheory.Measure ℝ), OnePriceHistoryVersusEveryRisk.Feasible q H ν → ∫ (u : ℝ), OnePriceHistoryVersusEveryRisk.cost true α d u ∂ν = OnePriceHistoryVersusEveryRisk.mixValue true α d q H → 0 < ν {0} ∧ 0 < ν (Set.Ioc 0 d) ∧ 0 < ν (Set.Ioc d 1)) ∧ ∃ (p : (n : ℕ) → (Fin n → Bool) → ℝ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsPValue (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (p n)) ∧ ∀ (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => (OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.sources q H) fun (x : Fin n → Bool) => if p n x ≤ a n then 1 else 0) - OnePriceHistoryVersusEveryRisk.bestPower true (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n)) Filter.atTop (nhds 0)",
+      "statement_sha256": "967956a3d8aafff14746a8dffc4c3f9af52a3393007ec7223f87d322526d0aad",
+      "statement_typed": "∀ (d : ℝ), 0 < d → d < 1 → (∀ (det : Bool) (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → ¬OnePriceHistoryVersusEveryRisk.Critical d q H c → Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H)) ∧ Filter.Tendsto (fun (n : ℕ) => OnePriceHistoryVersusEveryRisk.bestPower det (OnePriceHistoryVersusEveryRisk.powerNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n)) Filter.atTop (nhds (OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H)) ∧ ∃ (w₀ : ℝ) (w₁ : ℝ) (w₂ : ℝ) (u₁ : ℝ) (u₂ : ℝ), 0 ≤ w₀ ∧ 0 ≤ w₁ ∧ 0 ≤ w₂ ∧ w₀ + w₁ + w₂ = 1 ∧ 0 < u₁ ∧ u₁ ≤ OnePriceHistoryVersusEveryRisk.cutoff d c ∧ 0 ≤ u₂ ∧ u₂ ≤ 1 ∧ (w₂ = 0 ∨ OnePriceHistoryVersusEveryRisk.cutoff d c < u₂) ∧ w₁ * u₁ + w₂ * u₂ = q ∧ H ≤ w₁ * Real.binEntropy u₁ + w₂ * Real.binEntropy u₂ ∧ OnePriceHistoryVersusEveryRisk.mixValue det α (OnePriceHistoryVersusEveryRisk.cutoff d c) q H = w₀ * OnePriceHistoryVersusEveryRisk.cost det α (OnePriceHistoryVersusEveryRisk.cutoff d c) 0 + w₁ * OnePriceHistoryVersusEveryRisk.cost det α (OnePriceHistoryVersusEveryRisk.cutoff d c) u₁ + w₂ * OnePriceHistoryVersusEveryRisk.cost det α (OnePriceHistoryVersusEveryRisk.cutoff d c) u₂) ∧ (∀ (α : ℝ), d < α → α < 1 → ∃ (q : ℝ) (H : ℝ), 0 < q ∧ q < 1 ∧ 0 ≤ H ∧ H ≤ Real.binEntropy q ∧ ∀ (ν : MeasureTheory.Measure ℝ), OnePriceHistoryVersusEveryRisk.Feasible q H ν → ∫ (u : ℝ), OnePriceHistoryVersusEveryRisk.cost true α d u ∂ν = OnePriceHistoryVersusEveryRisk.mixValue true α d q H → 0 < (ν : Set ℝ → ENNReal) {0} ∧ 0 < (ν : Set ℝ → ENNReal) (Set.Ioc 0 d) ∧ 0 < (ν : Set ℝ → ENNReal) (Set.Ioc d 1)) ∧ ∃ (p : (n : ℕ) → (Fin n → Bool) → ℝ), (∀ (n : ℕ), OnePriceHistoryVersusEveryRisk.IsPValue (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (p n)) ∧ ∀ (q H α : ℝ) (c : ENNReal) (a : ℕ → ℝ), 0 < q → q < 1 → 0 ≤ H → H ≤ Real.binEntropy q → OnePriceHistoryVersusEveryRisk.Levels a α c → Filter.Tendsto (fun (n : ℕ) => (OnePriceHistoryVersusEveryRisk.worstPower (OnePriceHistoryVersusEveryRisk.sources q H) fun (x : Fin n → Bool) => if p n x ≤ a n then 1 else 0) - OnePriceHistoryVersusEveryRisk.bestPower true (OnePriceHistoryVersusEveryRisk.monotoneNull d n) (OnePriceHistoryVersusEveryRisk.sources q H) (a n)) Filter.atTop (nhds 0)"
+    }
+  ]
+}

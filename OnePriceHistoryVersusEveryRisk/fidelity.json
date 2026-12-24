@@ -1,0 +1,1150 @@
+{
+  "schema_version": 2,
+  "sources_sha256": "ecf2eed7a579b0d99126d42bf0603cc89fb6f72808ec08ba087840c432b34379",
+  "discipline": "econ-finance",
+  "scope": {
+    "axiom_reports": 928,
+    "specification_definitions": 53,
+    "compared_theorems": 22,
+    "supporting": 906,
+    "note": "Verify queries 22 compared results and 906 other names, comprising 741 supporting results and 165 sanity declarations. The 53 explicit specification definitions yield 56 compared definition entries including three generated auxiliaries. The receipt lists 185 trusted definition entries across the library. Definitions and private helpers such as UpperMix’s mix_bound have no separate query here."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "In an up-or-down market,\nwe find the best worst-case chance of rejecting all risk-averse explanations as one price history\ngrows. We fix the down frequency and entropy rate (unpredictability per move) of stationary ergodic\nsources. Except in one critical case for independent moves, a mixture of at most three down\nfrequencies gives the limiting probability, and all three can be necessary. One deterministic test\nattains the answer without knowing either parameter.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.worst_case_power",
+      "lean_statement_sha256": "967956a3d8aafff14746a8dffc4c3f9af52a3393007ec7223f87d322526d0aad",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Outside criticality both nulls and test types have the mixture limit. The necessity statement is for deterministic tests at d < α < 1. The last clause compares one deterministic sequence to the deterministic optimum, including criticality.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.worst_case_power_nonvacuous"
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "\"For every `q,H` as above, every `s`,\nand either null, `V_{n,s}(𝒜(q,H),α_n) = W_{n,s}(q,H) + o(1)`.\" and \"For `H > 0` both this assertion\nand (1) continue to hold with alternatives restricted at horizon `n` to mixing Markov laws of order at\nmost `n` with positive probabilities of both next symbols in every length-`n` context.\"",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.best_power_limit",
+      "lean_statement_sha256": "da83af49b273d91c73b1302f88b094b90e1f26ef775b50c1f1d1e5bed3805b10",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Four differences tend to zero, allowing W to move with n. The two restricted comparisons require H > 0. C5 supplies the p-value part of the second quotation.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.best_power_limit_nonvacuous"
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "A minimizer exists on at most three points, with at most one in each of\n`{0}, (0,z], (z,1]`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.three_frequencies_suffice",
+      "lean_statement_sha256": "71f5ec8f8bc3acac52da365613c3122f3b5d9ecba26142024f296ef4870e289d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The measure attains the unrestricted infimum. Its middle point is in (0,z] and any positive last weight forces its location above z. At z = 1 that weight vanishes.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.three_frequencies_suffice_nonvacuous"
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "\"At `H = h(q)` the only source is iid Bernoulli with parameter `q`. If also\n`q > d` and `c = D(q‖d)`, replace (2) by\" the normal probability (3). \"Equation (1) still means\nconvergence of the difference to zero, even if (3) has no limit.\" The introduction adds that the\nanswer \"can itself oscillate\".",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.critical_case",
+      "lean_statement_sha256": "15c9377e3b730c24277ab886975dd7e87d895f29f4c07984623b7e66b026d710",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Product prefixes characterize the maximal-entropy law. For this d-independent assertion take d = q/2. The normal formula has numerator nD + log αₙ. One choice of levels prevents convergence for both types and both nulls.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.critical_case_nonvacuous"
+    },
+    {
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "\"For each type `s` there is one sequence\n`p_{n,s}`, depending only on `d` besides the allowed inputs, valid for `𝒩_n` at every fixed horizon.\"\nIt satisfies `inf_A A(p_{n,s} ≤ α_n) - W_{n,s}(q,H) → 0`, also over the restricted alternatives if\n`H > 0`. \"These p-values also attain `-n⁻¹ log p_{n,s} → R(A)` `A`-almost surely for every fixed `A`\nabove, using one independent uniform variable across horizons in the randomized case.\" The rate class\nstatement (6) for `inf_{A ∈ ℬ_r} A(p_{n,s} ≤ α_n)` is about the same sequence.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.simultaneous_attainment",
+      "lean_statement_sha256": "3b611fb7fe1867a6a656fdb9216c856ea39cdbb0c58e9f45688c9bc5fa51e7f9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The existential p precedes the parameters, levels, individual law and rate threshold. Main uses univP det d for all clauses. The product with one uniform draw supplies the fixed-source limit.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.simultaneous_attainment_nonvacuous"
+    },
+    {
+      "claim_id": "C6",
+      "is_main": true,
+      "informal_statement": "For every such `A` and every sequence `v_n` valid even just\nfor `𝒫_n`, `A(limsup -n⁻¹ log v_n > R(A)) = 0`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.evidence_rate_converse",
+      "lean_statement_sha256": "02972cf666d5e335324de65c8ed615f325e0f7609a5a79dbacaf1feba5b34ec6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The almost-sure extended-real limsup bound covers deterministic functions and any history-independent draw sequence with uniform marginals. The extra index zero can use p = 1.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.evidence_rate_converse_nonvacuous"
+    },
+    {
+      "claim_id": "C7",
+      "is_main": true,
+      "informal_statement": "The rate is zero exactly for independent identically distributed Bernoulli moves\nwith `q ≤ d`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.evidence_rate_eq_zero_iff",
+      "lean_statement_sha256": "72322526cf0eed495b258b3b99f24b7210421c066c0aae5615c72acfe5254201",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The rate is nonnegative. Its zero set is precisely q ≤ d with all product prefixes, which determine the infinite law.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.evidence_rate_eq_zero_iff_nonvacuous"
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "When `α > 0`, `z = d`. The randomized answer\nis `α + (1 - α) w`, with `w = 0` for `q ≤ d` and `w` the smallest weight satisfying (5) below in its\nspecified interval for `q > d`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.positive_level_randomized",
+      "lean_statement_sha256": "e719f27333b913d997b11e0b4c0356b7abc783799784620fdf84524d0d2c7bd0",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Positive limiting level forces the cutoff to d. The value is α through q = d. Above d the asserted weight is least among exactly those satisfying (5).",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.positive_level_randomized_nonvacuous"
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "For `d < α < 1`: \"Let `v_*` be the unique solution in `(d,1)` of `τ(v_*) = α`\", with the\ntwo formulas in (P), and \"`τ` is continuous and strictly decreasing from `1` at `d` to the limit `d`\nat `1`.\"",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.threshold_function",
+      "lean_statement_sha256": "514e3e9ca0ba828457853f6066c907a7f9d2a4cbb1269fd0e04168d4a88fb1a8",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The defining quotient and its split form agree on [d,1). Strict decrease, continuity, the value at d, the left limit at one and unique interior root are all supplied.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.threshold_function_nonvacuous"
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "\"The following rule gives a minimizing mixture in (2) for\ndeterministic tests\", with cases 1 to 4, and \"The cases exhaust the domain and the indicated scalar\nsolutions are unique.\"",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.deterministic_rule",
+      "lean_statement_sha256": "1527f21e778c0a3837c9f04474b4d06c56b5c4edb1e92fdf79c9ec029115df49",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The top point comes from C9 or equals one. The formulas give both triangle branches, the three unique scalar roots and the exclusion of q = d outside cases 1 and 2. The overlap permits first-applicable use.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.deterministic_rule_nonvacuous"
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "Three points are necessary throughout the open triangle in case\n2 when `α > d`. There the minimizing probability measure is unique.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.three_frequencies_necessary",
+      "lean_statement_sha256": "1bbbb0bececfacac5834bea18db200c5fa8583cc468e6bb97b248757cf076f7f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The ordinary interior is nonempty and every point in it admits a unique minimizing measure among all competitors, with three strictly positive masses.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.three_frequencies_necessary_nonvacuous"
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "When `α = 0` outside (3), both types give zero in (2) for `q ≤ z`. For\n`q > z` the answer is the smallest `w ∈ [(q - z)/(1 - z), 1]` satisfying (5).",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.vanishing_level",
+      "lean_statement_sha256": "7c26e4c34263ed742ce50d2bae73cffc88f53b593eea37659e200ab66923eada",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The zero-level minimum itself satisfies both cases, including equality and z = 1. C2 selects this constant outside criticality.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.vanishing_level_nonvacuous"
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "\"For every `r ≥ 0` with `ℬ_r = {A : R(A) ≥ r}` nonempty [...] let\n`p = inf {q ∈ (0,1) : ℓ_d(q) ≥ r}`. Both `V_{n,s}(ℬ_r,α_n)` and `inf_{A ∈ ℬ_r} A(p_{n,s} ≤ α_n)` equal\n`G_s(p) + o(1)`\", with `G_s` as in (6).",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.rate_class_power",
+      "lean_statement_sha256": "de8f97b0aa18849a51a786f23ecff1a41bb332468778fcc7d6e8605b88e7c192",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Both optimal powers approach (6) for every nonempty rate class with r ≥ 0, including an unattained infimum p. C5 gives the simultaneous test assertion.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.rate_class_power_nonvacuous"
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "With `d = 1/4`, `q = 1/2` and `α_n = 1/(n+1)`, the limiting guaranteed power for\neither test type is `1/3` at `H = 0` and `1/2` at `H = h(1/4)`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.quarter_half_example",
+      "lean_statement_sha256": "be82a29daea910df7065d0c8300bf09f780a4dc63dbe4332204ba389e982f5c1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The four limits cover the two nulls at both entropies for either type, with the specified levels and constants."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "The exact set of `A_n` for `A ∈ 𝒜(q,H)` consists of the balanced\n`μ` with strongly connected graph, `μ(X_1 = 1) = q` and `J(μ) ≥ H`. Its closure in total variation\ndrops just the connectivity condition. For `H > 0` every such connected law has a finite-order Markov\nrealization. For a strictly positive exchangeable `μ` [...], order at most `n` with positive\ntransitions and mixing suffices when `H > 0`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.finite_windows",
+      "lean_statement_sha256": "2f66bd699682073b9eda48e1df4da84d398985ade5c29d964d81ecf2d9b67069",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Window length n+1 covers all positive lengths. On a finite alphabet the maximum coordinate difference and the sum of absolute differences bound each other up to the alphabet size, so closure agrees with total variation. Both positive-entropy extensions are included.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.finite_windows_nonvacuous"
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "Every weak subsequential limit of the laws of `U_n` under\narbitrary choices `A^{(n)} ∈ 𝒜(q,H)` belongs to `ℱ(q,H)`. Every member of `ℱ(q,H)` occurs as a\nfull-sequence weak limit for some such choices. The same holds with the mixing order restriction above\nif `H > 0`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.frequency_limits",
+      "lean_statement_sha256": "b7aad5c73140dc6bb7f4064f9e034fb5b02c7d0916d2333259d396b639f35c7b",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "All bounded continuous real test functions characterize weak convergence. The realizing source sequence precedes the test function. Restricted necessity follows by inclusion and the reverse construction gives the stated order at every positive length.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.frequency_limits_nonvacuous"
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "At any `n` and any `H ∈ [0,h(q)]`, some source in `𝒜(q,H)` has exactly the\nprefix `B_{n,q}`. For `q ≤ d` and `H < h(q)`, even a positive rate in (4) permits worst-case rejection\nprobability at most `α_n` at every `n`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.hidden_rate",
+      "lean_statement_sha256": "e71772d22ec7e3f0b8a5c5dcc17d299817452c5376eba032981743b16416e25d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The quantifiers allow a different law at each n. For q ≤ d and H < h(q), positive rate coexists with both finite-horizon power bounds for every admissible level.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.hidden_rate_nonvacuous"
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "\"`max_x M_n(x)/C_n(x) = (κ(d) + o(1)) √n`\" with the stated maximum `κ(d)`,\nand \"the logarithm of the maximum ratio is `½ log n + log κ(d) + o(1)`.\"",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "lean_statement_sha256": "a159e57f96042770e032ca58ade9d5b84568f2640c7e98cda34493e776d6f6fa",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The supremum is a positive interior maximum. The two limits scale the ratio by √n and subtract half log n from the logarithm of the unscaled ratio.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.likelihood_cost_nonvacuous"
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "All conclusions about optimal power, validity\nof the constructed p-values and almost sure evidence rates apply with this null for any choice\n`N = N(n) ≥ n`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.longer_horizon_limits",
+      "lean_statement_sha256": "4b3f8521d7e79701b1f55c12196e7a5eb86f7177f9d81c873b0b33180bdaae3c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "Every extension sequence gives the null inclusions, validity transfer, both source comparisons, rate-class power and the converse. C5 transfers unchanged because its attained probabilities and rates depend on the alternative and the test.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.longer_horizon_limits_nonvacuous"
+    },
+    {
+      "claim_id": "C20",
+      "is_main": false,
+      "informal_statement": "For `m ≥ 1` and every exchangeable law `P` on `Ω_N`,\n`P(X_1^n = x) ≤ √(π/e) √(N/m) B_{n,K(x)/n}(x)`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+      "lean_statement_sha256": "a72ac92db6bf0a6aa231f7c6273f03a4c0937a332d13a2b55fd5aec3d00d8e2f",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "All finite exchangeable word laws and all prefixes are included. The multiplier is √(π/e) times √(N/m), with the empirical product mass even at endpoint counts.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.exchangeable_prefix_bound_nonvacuous"
+    },
+    {
+      "claim_id": "C21",
+      "is_main": false,
+      "informal_statement": "For `m ≥ 1`, the ratio is at most `2` whenever\n`K(x) ≥ nd`, and `Λ(n,m) ≤ max{2, √(πN/(em))}`. For fixed `d` and `m → ∞` with `m/n → 0`,\n`Λ(n,m) = (√(π/e) + o(1)) √(n/m)`.",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+      "lean_statement_sha256": "953c43b826f90e46579d9df8260661e24923565c5dee3cf90bd5565195350138",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "justification": "The large-count bound includes equality and even m = 0. The global bound uses m ≥ 1. The normalized limit allows arbitrary sequences in the specified sublinear regime.",
+      "nonvacuous_witness": "OnePriceHistoryVersusEveryRisk.Sanity.longer_horizon_likelihood_nonvacuous"
+    },
+    {
+      "claim_id": "C22",
+      "is_main": false,
+      "informal_statement": "\"Fix up and down factors `a > 1` and `0 < b < 1`, with zero interest and\n`d = (a - 1)/(a - b) ∈ (0,1)`\", and \"`𝒫_n` is the power-utility subclass with `g(k) = (b/a)^{γk}`,\n`0 ≤ γ < ∞`.\"",
+      "lean_theorem": "OnePriceHistoryVersusEveryRisk.market_model",
+      "lean_statement_sha256": "0b42aa81dccc923bc05b37c8f9d652b9cab3a235bdc681465e081027fce22fd4",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable",
+      "justification": "The zero-interest expectation equals one. The theorem proves set equality for all nonnegative real power parameters, inclusion in the tilt null and realization of every interior d."
+    }
+  ],
+  "domain_model_checks": [
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.worstPower",
+      "discipline": "econ-finance",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, ch. 3. In this work, Setting, inner infimum in V.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The source varies over the entire named class separately at each horizon. The sum averages the rejection vector under its prefix marginal."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.prefixLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, chs. 3–5. In this work, Setting, Aₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A cylinder probability is the mass of the word in the finite marginal. All source measures are finite."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.firstMoves",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Setting, the observed history X₁ⁿ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Restriction to Fin n takes the initial n coordinates in order."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsPValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, ch. 8. In this work, Setting, validity at a fixed horizon.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All thresholds in the closed unit interval are tested with a weak inequality under every null law."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.Feasible",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, (2).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All probabilities supported on the unit interval are allowed. The first moment equals q and mean binary entropy can exceed H."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.cost",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, fₛ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Only frequencies strictly above z cost one. Zero has cost zero in the deterministic case and the limiting level in the randomized case."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.powerNull",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Setting, 𝒫ₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The set includes d and excludes zero. The market theorem identifies exactly these products with the specified finite power tilts, including exponent zero."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.iidMass",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, chs. 3–5. In this work, Setting, Bₙ,ᵤ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the mass of one ordered word. The binomial coefficient would count all words with that count. Both endpoint parameters respect zeroth powers."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.downCount",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, chs. 3–5. In this work, Setting, K(x).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The number of true coordinates equals the sum of binary down indicators."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.cutoff",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, z.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sublevel set includes equality. Continuity and inclusion of d make the supremum the stated maximum, with value one at infinite exponent."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.klBin",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 2. In this work, Setting, D(u‖d).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Both Bernoulli outcomes contribute to relative entropy, with zero contribution at a vanishing numerator mass."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.mixValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, (2).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum ranges over all feasible laws. The three-frequency theorem proves attainment."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.sources",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 4 and P. Walters, An Introduction to Ergodic Theory, Springer, ch. 1. In this work, Setting, 𝒜(q,H).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Ergodicity includes shift invariance. The first-bit marginal and limiting normalized entropy are equalities. The class has no finite memory assumption."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.wordEntropy",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 2. In this work, Setting, Shannon block entropy.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The finite sum uses natural logarithms and zero contribution from each zero mass."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.shift",
+      "discipline": "econ-finance",
+      "canonical_reference": "P. Walters, An Introduction to Ergodic Theory, Springer, ch. 1. In this work, Setting, one-sided shift.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Iteration discards the initial coordinates. Index zero corresponds to the first observation."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.monotoneNull",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Setting, 𝒩ₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The market model defines risk aversion through positive nonincreasing tilts. Extending g by its last value past n preserves every finite choice."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.tiltLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Setting, the normalized count tilt.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The denominator sums the weighted reference law over all words, including each multiplicity."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.bestPower",
+      "discipline": "econ-finance",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, ch. 3. In this work, Setting, maximin power V.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum over tests of the given type and size is outside the source infimum. Attainment of a finite-sample supremum is unnecessary."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsTest",
+      "discipline": "econ-finance",
+      "canonical_reference": "E. L. Lehmann and J. P. Romano, Testing Statistical Hypotheses, 3rd ed., Springer, ch. 3. In this work, Setting, test types and level constraint.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Indicator vectors describe deterministic events. Conditional rejection probabilities describe randomized events, realizable by a uniform threshold. Each null law obeys the same size bound."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.Critical",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, Critical case for independent moves.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The normal branch needs maximal entropy, q strictly above d and equality of the exponent to divergence simultaneously."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.Levels",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, level sequence hypotheses.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two limits are separate and the exponent may be infinite. Only positive observation lengths constrain the individual levels."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.markovSources",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, Simultaneous attainment, restricted alternatives.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Membership includes the original source conditions. Full support on n+1 words gives both transitions in every context. Positive transitions reach every context in n steps from any occurring one."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsMarkovOfOrder",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 4. In this work, Main theorem, Simultaneous attainment, order at most n.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Stationarity identifies the suffix law. Cross multiplication imposes the conditional identity on every positive past and is automatic on zero-mass pasts. A shorter memory qualifies."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsMixing",
+      "discipline": "econ-finance",
+      "canonical_reference": "P. Walters, An Introduction to Ergodic Theory, Springer, ch. 1. In this work, Main theorem, Simultaneous attainment, mixing identity.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The correlation limit is quantified over every pair of measurable events, with no prescribed speed."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.limitValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, (1)–(3).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The benchmark may vary with n in the critical case. The comparison uses convergence of the difference."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, (3).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The standard normal argument has numerator nD + log αₙ and denominator equal to the count standard deviation times the log odds ratio."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.pointMix",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work using finite sums of point masses as in P. Billingsley, Probability and Measure, 3rd ed., Wiley, ch. 1. In this work, Main theorem, three-point mixture following (2).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The measure is a sum of three weighted Dirac masses. The supplied weights are nonnegative and sum to one. Unused positions have no effect."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsMinimizer",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, attainment in (2).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Feasibility and equality of expected cost to the infimum are both required."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.rateClassMean",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Vanishing levels and rate classes, p before (6).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The infimum is over means satisfying ℓ_d(q) ≥ r. Entropy zero is available at every such mean. An endpoint infimum need not be attained."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.surprisal",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 2. In this work, Setting, ℓ_d(q).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Bernoulli cross-entropy uses the fitted parameter min(q,d). Subtracting H gives the stated rate."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.rateValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Vanishing levels and rate classes, (6).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For deterministic tests the α ≥ z branch takes precedence. Remaining cases include equality at p = z and the specified zero fraction at z = 1."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.rateClass",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Vanishing levels and rate classes, ℬᵣ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The union over interior means includes each source whose rate is at least r. Entropy bounds follow from membership in sources."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.evidenceRate",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Main theorem, Fixed source, (4).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Negative extended log divided by the positive horizon sends zero p-values to positive infinity."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.rejectProb",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Setting, probabilities including the uniform draw.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Unit-length restricted Lebesgue measure gives the conditional rejection probability including ties."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsTypedPValue",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, ch. 8. In this work, Setting, test inputs and p-value validity.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Sections are measurable and deterministic ones are constant in the draw. Extending a section from the unit interval by clipping preserves the entire observable law."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.weightSet",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Vanishing levels and rate classes, (5).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The lower and upper endpoints are included and the inequality points toward larger entropy. The formula is used when q exceeds z."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.tau",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Positive limiting level, (P).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The logarithmic difference equals the binary entropy derivative at interior v. The denominator is minus log of one minus v."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.entropyTriangle",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Positive limiting level, case 2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The convex hull uses the three graph points. Its ordinary interior is used for necessity."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsTopPoint",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Explicit consequences, Positive limiting level, definition of v_*.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At and below α = d the point is one. Above d it is the unique interior root, as proved by threshold_function."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsExchangeable",
+      "discipline": "econ-finance",
+      "canonical_reference": "P. Diaconis and D. Freedman, Finite Exchangeable Sequences, Annals of Probability 8 (1980), pp. 745–764. In this work, Finite observations and possible frequency limits, coordinate permutations.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "All permutations preserve the finite word mass. Infinite extendibility is absent from the condition."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.nextEntropy",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 2. In this work, Finite observations and possible frequency limits, J(μ).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The entropy chain rule gives block entropy minus prefix entropy. The empty prefix has entropy zero."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.firstMean",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, chs. 3–5. In this work, Finite observations and possible frequency limits, first-coordinate marginal.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum is the probability that the initial move is down, also for a length-one window."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsStronglyConnected",
+      "discipline": "econ-finance",
+      "canonical_reference": "J. Bang-Jensen and G. Gutin, Digraphs: Theory, Algorithms and Applications, 2nd ed., Springer, ch. 1. In this work, Finite observations and possible frequency limits, strong connectivity.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Reflexive transitive reachability is required for every ordered pair of incident vertices. Isolated words are excluded exactly as specified."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.HasEdge",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Finite observations and possible frequency limits, graph of positive words.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A positive word connects its initial subword to its terminal subword, including the empty vertex for length one."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsBalanced",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Finite observations and possible frequency limits, balance of window weights.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The outgoing prefix sum and incoming suffix sum agree at each vertex. Both vanish at isolated vertices."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.IsWordLaw",
+      "discipline": "econ-finance",
+      "canonical_reference": "T. M. Cover and J. A. Thomas, Elements of Information Theory, 2nd ed., Wiley, ch. 2. In this work, Finite observations and possible frequency limits, probability on words.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Nonnegative masses have unit sum on the entire finite alphabet of words."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.downFraction",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, chs. 3–5. In this work, Setting, Uₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The down count is divided in the reals by the observed length. All asymptotic uses eventually have positive lengths."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Likelihood comparison for the market model and Corollary for a longer efficiency horizon, Λ(n,m).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The outer maximum runs over a finite word space. Each ratio has the power-null likelihood supremum as its denominator."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.supLikelihood",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, §8.2.1. In this work, Likelihood comparison for the market model, Mₙ and Cₙ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Likelihood is optimized at the observed word. A supremum admits limiting maximizers such as the zero-frequency fit."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.kappa",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Likelihood comparison for the market model, κ(d).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The supremum is taken over the open interval. The likelihood theorem supplies a positive interior maximizer."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.kappaFun",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Likelihood comparison for the market model, expression maximized in κ(d).",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The correction factor multiplies the square root, with the parameter in the open interval from zero to d."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.longNull",
+      "discipline": "econ-finance",
+      "canonical_reference": "Defined by this work. In this work, Corollary for a longer efficiency horizon, 𝒩ₙ,ᴺ.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Taking images under prefix marginalization allows all extensions N = n + m, including m = 0."
+    },
+    {
+      "decl": "OnePriceHistoryVersusEveryRisk.prefixMarginal",
+      "discipline": "econ-finance",
+      "canonical_reference": "G. Casella and R. L. Berger, Statistical Inference, 2nd ed., Duxbury, chs. 3–5. In this work, Corollary for a longer efficiency horizon, restriction to the first n moves.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The sum ranges over all completions of the given ordered prefix."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.Feasible",
+      "kind": "junk_value_api",
+      "justification": "Probability support on [0,1] makes the identity and continuous binary entropy integrable. The moment constraints therefore use actual expectations."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.IsMinimizer",
+      "kind": "junk_value_api",
+      "justification": "Feasibility gives a probability carried on [0,1]. The piecewise constant cost is bounded and Borel measurable, as used by integrable_cost."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.Levels",
+      "kind": "division_operator",
+      "justification": "Levels requires 0 < a n < 1 for n ≥ 1. Then n is positive and the negative logarithm is positive, so ofReal loses nothing. The initial term cannot affect either limit."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.Levels",
+      "kind": "junk_value_api",
+      "justification": "Levels requires 0 < a n < 1 for n ≥ 1. Then n is positive and the negative logarithm is positive, so ofReal loses nothing. The initial term cannot affect either limit."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.bestPower",
+      "kind": "junk_value_api",
+      "justification": "At every relevant level the zero test is admissible and all worst powers are at most one. Eventual positive horizons suffice in the limit statements."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.best_power_limit",
+      "kind": "nat_truncating_sub",
+      "justification": "The powers and benchmarks have type ℝ. Subtracting them gives signed real errors, with no truncation at zero."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "kind": "division_operator",
+      "justification": "In the critical branch 0 < d < q < 1, n ≥ 1 and the level is positive. The variance is positive and the odds ratio exceeds one, so its logarithm is positive. The complements and log expressions are real."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "kind": "junk_value_api",
+      "justification": "In the critical branch 0 < d < q < 1, n ≥ 1 and the level is positive. The variance is positive and the odds ratio exceeds one, so its logarithm is positive. The complements and log expressions are real."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.criticalValue",
+      "kind": "nat_truncating_sub",
+      "justification": "In the critical branch 0 < d < q < 1, n ≥ 1 and the level is positive. The variance is positive and the odds ratio exceeds one, so its logarithm is positive. The complements and log expressions are real."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.critical_case",
+      "kind": "nat_truncating_sub",
+      "justification": "The powers and benchmarks have type ℝ. Subtracting them gives signed real errors, with no truncation at zero."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.cutoff",
+      "kind": "junk_value_api",
+      "justification": "The sublevel set contains d and is bounded above by one. Continuity gives inclusion at its supremum, also expressed by klBin_le_of_le_cutoff. Infinite exponent includes all of [d,1]."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.deterministic_rule",
+      "kind": "division_operator",
+      "justification": "The top point is greater than d > 0. The ratio roots are at least q > 0, and the secant branch has v ≥ q > d. Both d and 1−d are positive in the triangle formulas."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.downFraction",
+      "kind": "division_operator",
+      "justification": "The length is cast to ℝ. Normalized entropy and frequency limits ignore length zero, since horizons tend to infinity, also along strictly increasing subsequences."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.evidenceRate",
+      "kind": "division_operator",
+      "justification": "For n ≥ 1 the EReal divisor is finite and positive. ENNReal.log at zero is negative infinity, so zero p-values give infinite evidence. Positive p-values give the ordinary rate."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.evidenceRate",
+      "kind": "junk_value_api",
+      "justification": "For n ≥ 1 the EReal divisor is finite and positive. ENNReal.log at zero is negative infinity, so zero p-values give infinite evidence. Positive p-values give the ordinary rate."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.evidence_rate_converse",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of surprisal and H is computed in ℝ before any embedding into EReal. The rates are nonnegative by rate_nonneg, independently of the subtraction operation."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.evidence_rate_eq_zero_iff",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of surprisal and H is computed in ℝ before any embedding into EReal. The rates are nonnegative by rate_nonneg, independently of the subtraction operation."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+      "kind": "division_operator",
+      "justification": "The bound assumes m ≥ 1 and both radicands are positive. For n ≥ 1 the fitted frequency uses a positive divisor. At the extra length n = 0 the empty product is one for every fit."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.exchangeable_prefix_bound",
+      "kind": "junk_value_api",
+      "justification": "The bound assumes m ≥ 1 and both radicands are positive. For n ≥ 1 the fitted frequency uses a positive divisor. At the extra length n = 0 the empty product is one for every fit."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.frequency_limits",
+      "kind": "junk_value_api",
+      "justification": "Bounded continuous functions are integrable against the probability laws. Their compositions with the measurable frequency are bounded and measurable as well."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.hidden_rate",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of surprisal and H is computed in ℝ before any embedding into EReal. The rates are nonnegative by rate_nonneg, independently of the subtraction operation."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.iidMass",
+      "kind": "nat_truncating_sub",
+      "justification": "downCount_le bounds the cardinality of the filtered positions by n. Natural subtraction n−K therefore gives exactly the up count."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.kappa",
+      "kind": "junk_value_api",
+      "justification": "The interval (0,d) contains d/2. The continuous extension and exists_isMaxOn_kappaFun supply a finite attained maximum, positive by kappaFun_pos."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.kappaFun",
+      "kind": "division_operator",
+      "justification": "For 0 < u < d < 1 both (1−u)d and 2πu(1−u) are strictly positive. All complements are real."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.kappaFun",
+      "kind": "junk_value_api",
+      "justification": "For 0 < u < d < 1 both (1−u)d and 2πu(1−u) are strictly positive. All complements are real."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.klBin",
+      "kind": "division_operator",
+      "justification": "The denominators d and 1−d are positive. At u = 0 or 1 only a term with zero multiplier uses log zero. klBin_eq and klBin_nonneg justify the continuous endpoint convention and conversion to ENNReal."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.klBin",
+      "kind": "junk_value_api",
+      "justification": "The denominators d and 1−d are positive. At u = 0 or 1 only a term with zero multiplier uses log zero. klBin_eq and klBin_nonneg justify the continuous endpoint convention and conversion to ENNReal."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+      "kind": "division_operator",
+      "justification": "The word set is finite and nonempty. The denominator dominates the positive product mass at d by supLikelihood_powerNull_pos. Thus every ratio is finite and the supremum is a maximum."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
+      "kind": "junk_value_api",
+      "justification": "The word set is finite and nonempty. The denominator dominates the positive product mass at d by supLikelihood_powerNull_pos. Thus every ratio is finite and the supremum is a maximum."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "kind": "division_operator",
+      "justification": "For n ≥ 1 the square root and logarithm use positive n. The unscaled maximum is at least one by inclusion, and κ is positive. The centering uses real subtraction and division by two."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "kind": "junk_value_api",
+      "justification": "For n ≥ 1 the square root and logarithm use positive n. The unscaled maximum is at least one by inclusion, and κ is positive. The centering uses real subtraction and division by two."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.likelihood_cost",
+      "kind": "nat_truncating_sub",
+      "justification": "For n ≥ 1 the square root and logarithm use positive n. The unscaled maximum is at least one by inclusion, and κ is positive. The centering uses real subtraction and division by two."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+      "kind": "division_operator",
+      "justification": "The product likelihood denominator is positive. The finite square-root bound assumes m ≥ 1 and exp 1 is positive. In the limit n j ≥ 1 and m j tends to infinity, so the scale is eventually positive."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_likelihood",
+      "kind": "junk_value_api",
+      "justification": "The product likelihood denominator is positive. The finite square-root bound assumes m ≥ 1 and exp 1 is positive. In the limit n j ≥ 1 and m j tends to infinity, so the scale is eventually positive."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.longer_horizon_limits",
+      "kind": "nat_truncating_sub",
+      "justification": "The powers and benchmarks have type ℝ. Subtracting them gives signed real errors, with no truncation at zero."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.market_model",
+      "kind": "division_operator",
+      "justification": "With a > 1 > b > 0, both a and a−b are positive and b/a is positive. The numerator a−1 and the complementary probability use real subtraction."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.market_model",
+      "kind": "nat_truncating_sub",
+      "justification": "With a > 1 > b > 0, both a and a−b are positive and b/a is positive. The numerator a−1 and the complementary probability use real subtraction."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.mixValue",
+      "kind": "junk_value_api",
+      "justification": "feasible_dirac gives a feasible law at q. Costs are Borel and bounded between zero and one, so all cost integrals exist and their nonempty set is bounded below. C3 proves attainment."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.nextEntropy",
+      "kind": "nat_truncating_sub",
+      "justification": "Both block entropies are real sums. Their ordinary signed difference gives conditional entropy by the chain rule."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.positive_level_randomized",
+      "kind": "nat_truncating_sub",
+      "justification": "The factor 1−α is a real difference with 0 < α < 1. The feasible weight is real as well."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.quarter_half_example",
+      "kind": "division_operator",
+      "justification": "The fixed denominators two, three and four are positive. The varying denominator is n cast to ℝ plus one, positive also at the unused initial index."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.rateClass",
+      "kind": "nat_truncating_sub",
+      "justification": "The difference of surprisal and H is computed in ℝ before any embedding into EReal. The rates are nonnegative by rate_nonneg, independently of the subtraction operation."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.rateClassMean",
+      "kind": "junk_value_api",
+      "justification": "Nonempty rateClass and mean_mem_of_mem_rateClass supply an admissible mean. The set is bounded below by zero and its infimum can equal zero."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.rateValue",
+      "kind": "division_operator",
+      "justification": "The cutoff is at least d > 0. For z < 1 the second divisor is positive. For z = 1 the fraction evaluates to the stipulated zero, and level_eq_zero_of_lt_cutoff forces α = 0."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.simultaneous_attainment",
+      "kind": "nat_truncating_sub",
+      "justification": "The powers and benchmarks have type ℝ. Subtracting them gives signed real errors, with no truncation at zero."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.sources",
+      "kind": "division_operator",
+      "justification": "The length is cast to ℝ. Normalized entropy and frequency limits ignore length zero, since horizons tend to infinity, also along strictly increasing subsequences."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.supLikelihood",
+      "kind": "junk_value_api",
+      "justification": "Every null used contains the product at d and all its masses lie in [0,1]. Each word therefore has a nonempty bounded set of likelihoods."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.surprisal",
+      "kind": "junk_value_api",
+      "justification": "Both q and d are interior, so t = min(q,d) and 1−t are strictly positive."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.tau",
+      "kind": "division_operator",
+      "justification": "On d ≤ v < 1 with d > 0, v and 1−v are positive, and −log(1−v) is positive. The endpoint statement is a left limit. The branch selecting one needs no value of τ at one."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.tau",
+      "kind": "junk_value_api",
+      "justification": "On d ≤ v < 1 with d > 0, v and 1−v are positive, and −log(1−v) is positive. The endpoint statement is a left limit. The branch selecting one needs no value of τ at one."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.threshold_function",
+      "kind": "division_operator",
+      "justification": "On d ≤ v < 1 with d > 0, v and 1−v are positive, and −log(1−v) is positive. The endpoint statement is a left limit. The branch selecting one needs no value of τ at one."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.threshold_function",
+      "kind": "junk_value_api",
+      "justification": "On d ≤ v < 1 with d > 0, v and 1−v are positive, and −log(1−v) is positive. The endpoint statement is a left limit. The branch selecting one needs no value of τ at one."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.tiltLaw",
+      "kind": "division_operator",
+      "justification": "tiltSum_pos gives a positive normalizer. Each summand is positive at an interior d and positive g, and there is at least one word."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.weightSet",
+      "kind": "division_operator",
+      "justification": "This set is used with z < q < 1. Thus 1−z > 0 and the lower endpoint (q−z)/(1−z) forces w > 0 before evaluating the entropy constraint."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.worstPower",
+      "kind": "junk_value_api",
+      "justification": "sources_nonempty provides product prefixes. markovSources_nonempty applies at positive entropy and positive length. Rate classes are assumed nonempty. Rejection probabilities lie in [0,1], bounding every relevant infimum."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.worst_case_power",
+      "kind": "junk_value_api",
+      "justification": "Feasibility gives a probability carried on [0,1]. The piecewise constant cost is bounded and Borel measurable, as used by integrable_cost."
+    },
+    {
+      "declaration": "OnePriceHistoryVersusEveryRisk.worst_case_power",
+      "kind": "nat_truncating_sub",
+      "justification": "The powers and benchmarks have type ℝ. Subtracting them gives signed real errors, with no truncation at zero."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0
+}
