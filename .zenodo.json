@@ -32,6 +32,11 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "https://doi.org/10.5281/zenodo.25603253",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://mathdiscoveries.org/results/what-one-price-history-can-guarantee",
       "relation": "isSupplementTo",
       "scheme": "url"

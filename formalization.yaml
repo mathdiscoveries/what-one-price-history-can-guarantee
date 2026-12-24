@@ -18,12 +18,12 @@ sources:
   - title: "Sharp worst-case power from one price history at fixed down frequency and entropy rate"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/what-one-price-history-can-guarantee"
+    id: "https://doi.org/10.5281/zenodo.25603253"
     type: original-proof
-    location: "sources/target.md and sources/proof.md"
+    location: "https://doi.org/10.5281/zenodo.25603253"
     relationship: other
     author_endorsement: participated
-    note: "The statement and the written proof that this package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The statement and the written proof that this package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/what-one-price-history-can-guarantee."
   - title: "Testing exchangeability: fork-convexity, supermartingales, and e-processes"
     authors:
       - "Aaditya Ramdas"
