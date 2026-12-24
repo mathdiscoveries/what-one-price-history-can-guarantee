@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Sharp worst-case power from one price history at fixed down frequency and entropy rate"
-  description: "In an up-or-down market, we find the best worst-case chance of rejecting all risk-averse explanations as one price history grows. We fix the down frequency q in (0,1) and the entropy rate H in [0,h(q)] of stationary ergodic sources, where h is binary entropy. For n ≥ 1 the levels satisfy 0 < α_n < 1, with α_n tending to a limit in [0,1) and -(log α_n)/n to a limit in [0,∞]. Except in one critical case for independent moves, a mixture of at most three down frequencies gives the limiting probability, and for deterministic tests all three can be necessary. One deterministic test attains the answer for deterministic tests without knowing either parameter. Validity is at each fixed horizon, and the worst source may change with the horizon. Lean 4 proves all 22 compared theorems with no cited result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/what-one-price-history-can-guarantee"
+  description: "In an up-or-down market, we determine the sharp asymptotic worst-case power for rejecting risk-averse (or power-utility) explanations from one price history across stationary ergodic sources with down frequency q in (0,1) and entropy rate H in [0,h(q)], where h is binary entropy. For n ≥ 1 with levels 0 < α_n < 1 converging in [0,1) and -(log α_n)/n converging in [0,∞], a mixture of at most three down frequencies gives the limiting power outside one critical iid case, all three can be necessary, and one deterministic test attains the deterministic limit without knowing either parameter. For fixed sources we determine optimal almost-sure p-value decay rates; we also characterize attainable finite prefix laws and weak limits of empirical down frequencies, and prove sharp likelihood-ratio comparisons between the two nulls and their longer-horizon restrictions. Validity holds at each fixed horizon, and the worst source may vary with horizon. Lean 4 proves all 22 compared theorems with no cited result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/what-one-price-history-can-guarantee"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -19,11 +19,11 @@ sources:
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25603253"
-    type: original-proof
+    type: paper
     location: "https://doi.org/10.5281/zenodo.25603253"
-    relationship: other
+    relationship: formalizes
     author_endorsement: participated
-    note: "The statement and the written proof that this package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/what-one-price-history-can-guarantee."
+    note: "Companion Zenodo preprint presenting the statement and written proof that this Lean 4 package formalizes. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/what-one-price-history-can-guarantee."
   - title: "Testing exchangeability: fork-convexity, supermartingales, and e-processes"
     authors:
       - "Aaditya Ramdas"
