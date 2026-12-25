@@ -130,7 +130,7 @@ sources:
     location: "arXiv:2601.05217"
     relationship: background
     author_endorsement: n/a
-    note: "Existence of nontrivial tests for general families."
+    note: "The infimum over all tests between two arbitrary hypotheses of the sum of the two worst-case error probabilities is one minus the total variation distance between their weak-* closed convex hulls."
   - title: "Constrained Information Design"
     authors:
       - "Laura Doval"
@@ -226,7 +226,7 @@ sources:
     location: "arXiv:2001.11838"
     relationship: background
     author_endorsement: n/a
-    note: "Time-adaptive tests with the same exponent against the fair coin."
+    note: "A universal-code statistic has the p-value exponent of the most powerful test, used to choose tests from a battery within a time limit."
   - title: "Universal Codes as a Basis for Time Series Testing"
     authors:
       - "Boris Ryabko"

@@ -294,7 +294,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "A cylinder probability is the mass of the word in the finite marginal. All source measures are finite."
+      "notes": "Evaluates μ.real on the length-n cylinder of x; μ is arbitrary (not assumed finite), giving the cylinder probability when μ is a probability measure."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.firstMoves",
@@ -338,7 +338,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Only frequencies strictly above z cost one. Zero has cost zero in the deterministic case and the limiting level in the randomized case."
+      "notes": "Values u > z cost 1; for u ≤ z, the cost is 0 when det = true and u = 0, and α otherwise."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.powerNull",
@@ -349,7 +349,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The set includes d and excludes zero. The market theorem identifies exactly these products with the specified finite power tilts, including exponent zero."
+      "notes": "The set of iidMass u with 0 < u ≤ d: excludes u = 0, includes u = d when 0 < d, and is empty for d ≤ 0. The market theorem identifies these with the specified finite power tilts, including exponent zero."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.iidMass",
@@ -382,7 +382,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The sublevel set includes equality. Continuity and inclusion of d make the supremum the stated maximum, with value one at infinite exponent."
+      "notes": "The sublevel set includes equality. For d > 1 it is empty (giving 0, even at c = ∞). For d ≤ 1, c = ∞ gives 1, and the supremum is a maximum when d is in the set and u ↦ klBin u d is continuous on [d, 1]."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.klBin",
@@ -525,7 +525,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Stationarity identifies the suffix law. Cross multiplication imposes the conditional identity on every positive past and is automatic on zero-mass pasts. A shorter memory qualifies."
+      "notes": "No stationarity or finiteness is assumed on μ. For a stationary probability measure, prefixLaw on shift^[m] w is the suffix law; cross-multiplication then gives the conditional identity on positive pasts (automatic on zero-mass pasts), and shorter memory qualifies."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.IsMixing",
@@ -547,7 +547,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The benchmark may vary with n in the critical case. The comparison uses convergence of the difference."
+      "notes": "The value may vary with n in the critical branch and is independent of n otherwise."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.criticalValue",
@@ -569,7 +569,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The measure is a sum of three weighted Dirac masses. The supplied weights are nonnegative and sum to one. Unused positions have no effect."
+      "notes": "A sum of three Dirac masses weighted by ENNReal.ofReal of arbitrary reals w₀, w₁, w₂; no nonnegativity or unit sum is assumed, and positions with nonpositive weight have no effect."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.IsMinimizer",
@@ -591,7 +591,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The infimum is over means satisfying ℓ_d(q) ≥ r. Entropy zero is available at every such mean. An endpoint infimum need not be attained."
+      "notes": "The infimum is over q ∈ (0, 1) satisfying surprisal d q ≥ r. An endpoint infimum need not be attained."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.surprisal",
@@ -635,7 +635,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "Negative extended log divided by the positive horizon sends zero p-values to positive infinity."
+      "notes": "Negative extended log of ENNReal.ofReal t divided by n : ℕ (not assumed positive): for n > 0, t ≤ 0 maps to +∞, while at n = 0 the quotient is 0."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.rejectProb",
@@ -668,7 +668,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The lower and upper endpoints are included and the inequality points toward larger entropy. The formula is used when q exceeds z."
+      "notes": "Uses weak endpoint bounds (q - z) / (1 - z) ≤ w ≤ 1 and a weak inequality placing H at or below the weighted Real.binEntropy sum; z, q, H are unrestricted."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.tau",
@@ -690,7 +690,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The convex hull uses the three graph points. Its ordinary interior is used for necessity."
+      "notes": "The real convex hull of the graph points of Real.binEntropy at 0, d, and v."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.IsTopPoint",
@@ -723,7 +723,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The entropy chain rule gives block entropy minus prefix entropy. The empty prefix has entropy zero."
+      "notes": "Block minus length-n prefix wordEntropy for an arbitrary real function P; at n = 0 the empty-prefix sum is ∑ x, P x, so its entropy need not be zero."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.firstMean",
@@ -734,7 +734,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The sum is the probability that the initial move is down, also for a length-one window."
+      "notes": "Sums P x over words with x 0 = true, also for a length-one window (n = 0); P is an arbitrary real function, so the sum need not be a probability."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.IsStronglyConnected",
@@ -767,7 +767,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The outgoing prefix sum and incoming suffix sum agree at each vertex. Both vanish at isolated vertices."
+      "notes": "For every length-n word u, the prefix sum (Fin.init x = u) equals the suffix sum (Fin.tail x = u); P is arbitrary, and when P ≥ 0 both sums vanish if no word with prefix or suffix u has P x > 0."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.IsWordLaw",
@@ -789,7 +789,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The down count is divided in the reals by the observed length. All asymptotic uses eventually have positive lengths."
+      "notes": "Divides the down count of the first n moves by n in ℝ; n : ℕ is not assumed positive, so n = 0 gives 0."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.likelihoodPrice",
@@ -833,7 +833,7 @@
         "definition"
       ],
       "fidelity": "exact",
-      "notes": "The correction factor multiplies the square root, with the parameter in the open interval from zero to d."
+      "notes": "Multiplies √(2πu(1 - u)) by 1 - u(1 - d) / ((1 - u)d), with d and u unrestricted reals (neither u ∈ (0, d) nor a nonzero denominator is assumed)."
     },
     {
       "decl": "OnePriceHistoryVersusEveryRisk.longNull",
