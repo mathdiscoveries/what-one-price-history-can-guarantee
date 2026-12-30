@@ -1,4 +1,4 @@
-# Sharp worst-case power from one price history at fixed down frequency and entropy rate (Lean 4)
+# What one price history can guarantee (Lean 4)
 
 > **Disclosure:** Generated and checked by AI systems. No human mathematician has yet refereed the proof.
 

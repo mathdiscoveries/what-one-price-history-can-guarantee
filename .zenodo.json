@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Sharp worst-case power from one price history at fixed down frequency and entropy rate",
+  "title": "What one price history can guarantee",
   "description": "In an up-or-down market, we determine the sharp asymptotic worst-case power for rejecting risk-averse (or power-utility) explanations from one price history across stationary ergodic sources with down frequency q in (0,1) and entropy rate H in [0,h(q)], where h is binary entropy. For n ≥ 1 with levels 0 < α_n < 1 converging in [0,1) and -(log α_n)/n converging in [0,∞], a mixture of at most three down frequencies gives the limiting power outside one critical iid case, all three can be necessary, and one deterministic test attains the deterministic limit without knowing either parameter. For fixed sources we determine optimal almost-sure p-value decay rates; we also characterize attainable finite prefix laws and weak limits of empirical down frequencies, and prove sharp likelihood-ratio comparisons between the two nulls and their longer-horizon restrictions. Validity holds at each fixed horizon, and the worst source may vary with horizon. Lean 4 proves all 22 compared theorems with no cited result as a hypothesis. Generated and checked by AI systems. No human mathematician has yet refereed the proof.",
   "upload_type": "software",
   "access_right": "open",
